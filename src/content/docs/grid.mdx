@@ -2,19 +2,183 @@ Grid는 CSS Grid 레이아웃을 위한 컨테이너입니다. 행과 열을 함
 
 ## 기본 사용법
 
-```tsx
-import { Grid, GridItem, Text } from "daleui";
+<Example name="grid-basic" />
 
-export function Example() {
-  return (
-    <Grid gridTemplateColumns="repeat(3, 1fr)" gap="16">
-      <GridItem gridColumn="span 2">
-        <Text>두 열을 차지하는 칸</Text>
-      </GridItem>
-      <GridItem>
-        <Text>한 열을 차지하는 칸</Text>
-      </GridItem>
-    </Grid>
-  );
-}
-```
+## 격자 선언
+
+`gridTemplateColumns`·`gridTemplateRows`는 토큰이 아니라 CSS 트랙 값을 문자열로 받습니다. `"repeat(3, 1fr)"`·`"1fr 2fr 1fr"`·`"160px auto"`·`"repeat(auto-fill, minmax(180px, 1fr))"`처럼 CSS에 쓰는 표현을 그대로 넘깁니다.
+
+`fr`은 남는 공간을 나누는 단위입니다. `"1fr 2fr"`이면 두 번째 열이 첫 번째의 두 배 폭을 갖고, 창이 넓어지거나 좁아져도 비율이 유지됩니다. 폭을 고정해야 하는 사이드바에는 `px`을, 나머지 공간을 채워야 하는 본문에는 `1fr`을 씁니다.
+
+<Example name="grid-fr" />
+
+`repeat(auto-fill, minmax(...))`은 미디어 쿼리 없이 열 수를 바꾸는 방법입니다. 최소 폭을 지킬 수 있는 만큼만 열을 만들고 남으면 다음 줄로 넘기므로, 개수가 유동적인 카드 묶음에 적합합니다.
+
+<Example name="grid-template" />
+
+`auto-fill`과 `auto-fit`은 항목이 열 수보다 적을 때 갈립니다. `auto-fill`은 빈 열을 그대로 남겨 두어 항목이 왼쪽에만 남고, `auto-fit`은 빈 열을 접어 남은 항목을 늘립니다. 항목이 몇 개든 한 줄을 꽉 채워야 한다면 `auto-fit`을 씁니다.
+
+<Example name="grid-autofit" />
+
+행 템플릿을 생략하면 행은 내용 높이에 맞춰 필요한 만큼 자동으로 생깁니다. 행 높이를 맞추거나 행 수를 고정해야 할 때 `gridTemplateRows`를 지정합니다.
+
+`gap`은 칸 사이 간격, `padding`은 컨테이너 안쪽 여백이고 둘 다 [스페이싱 토큰](/docs/spacing) 이름을 받습니다. `"0"` `"2"` `"4"` `"8"` `"12"` `"16"` `"20"` `"24"` `"32"` `"36"` `"40"` `"48"` 열두 개뿐이고 중간값은 없습니다. `gap`은 행과 열 양쪽에 같은 값으로 들어갑니다. 행 간격과 열 간격을 다르게 주는 prop은 없습니다. 그런 격자가 필요하면 `gap`을 비워 두고 `className`에서 `row-gap`·`column-gap`을 지정합니다.
+
+두 템플릿과 `areas`는 클래스가 아니라 인라인 CSS 변수(`--grid-template-columns` 등)로 들어갑니다. 그래서 `style` prop을 직접 넘기면 그 객체가 통째로 자리를 차지해 격자가 사라집니다. 인라인 선언은 스타일시트 규칙보다 우선하므로, prop으로 넘긴 격자는 `className`에서 같은 변수를 다시 정의해도 덮이지 않습니다. 화면 폭에 따라 격자를 바꾸려면 prop을 비워 두고 `className`에서 변수를 정의하거나, 앞의 `repeat(auto-fill, minmax(...))`처럼 열 수가 알아서 바뀌는 값을 씁니다.
+
+`width`·`height`는 받지 않습니다. 컨테이너 크기를 정해야 하면 [Box](/docs/box)로 감싸거나 `className`으로 지정합니다.
+
+## 영역 이름으로 배치
+
+`areas`는 격자의 칸에 이름을 붙입니다. 문자열로 `'"header header" "sidebar main"'`처럼 넘기거나, 행을 배열로 나눈 `string[][]`로 넘깁니다. 배열 쪽이 행과 열이 눈에 그대로 보여 읽기 쉽습니다.
+
+이름을 붙여 두면 자식은 `GridItem`의 `gridArea`로 자기 자리를 고릅니다. 선 번호를 세지 않아도 되고, 배치를 바꿀 때 `areas` 한 곳만 고치면 됩니다.
+
+<Example name="grid-areas" />
+
+같은 이름을 여러 칸에 쓰면 그 칸들이 하나로 합쳐집니다. 위 예제의 `header`가 두 열을 차지하는 것이 그 결과입니다. 합쳐지는 영역은 직사각형이어야 합니다. 계단 모양이 되면 `areas`만 통째로 무시되고 열·행 템플릿은 그대로 남으므로, 격자는 멀쩡해 보이는데 `gridArea`를 준 자식만 제자리를 잃고 자동 배치됩니다.
+
+`areas`만 주면 트랙 크기는 모두 내용에 맞춰집니다. 사이드바 폭이나 본문 높이를 정하려면 `gridTemplateColumns`·`gridTemplateRows`를 함께 줍니다. 빈 칸은 `.` 하나로 표시합니다.
+
+## 자동 배치
+
+`autoFlow`는 자리를 지정하지 않은 자식을 채우는 방향입니다. 기본값은 행을 먼저 채우는 `row`이고 `column`·`rowDense`·`columnDense`를 받습니다.
+
+| 값            | 채우는 방식                                        |
+| ------------- | -------------------------------------------------- |
+| `row`         | 왼쪽에서 오른쪽으로 채우고 행을 넘깁니다           |
+| `column`      | 위에서 아래로 채우고 열을 넘깁니다                 |
+| `rowDense`    | `row`와 같되 앞에 생긴 빈칸을 뒤 항목으로 메웁니다 |
+| `columnDense` | `column`과 같되 빈칸을 뒤 항목으로 메웁니다        |
+
+`column`으로 채울 때는 `gridTemplateRows`로 행 수를 정해야 합니다. 행 수가 정해지지 않으면 한 행만 만들어지고 자식이 가로로만 늘어섭니다.
+
+<Example name="grid-autoflow" />
+
+`rowDense`·`columnDense`는 여러 칸을 차지하는 항목 때문에 생긴 빈칸을 뒤쪽 항목으로 메웁니다. 빈칸은 줄지만 그리는 순서가 DOM 순서와 달라지므로, 순서에 의미가 있는 목록에는 쓰지 않습니다.
+
+자동으로 생긴 트랙의 크기를 정하는 prop(`gridAutoRows`·`gridAutoColumns`)은 없습니다. 템플릿에 없는 행·열은 모두 내용 크기로 잡히므로, 자식마다 내용 길이가 다르면 트랙 크기도 제각각이 됩니다. 크기를 고르게 맞춰야 하면 `gridTemplateColumns`·`gridTemplateRows`로 트랙을 직접 선언하거나 `className`으로 지정합니다.
+
+## 정렬
+
+정렬 prop은 네 개이고 두 쌍으로 나뉩니다. `justifyItems`·`alignItems`는 **칸 안에서 자식**을, `justifyContent`·`alignContent`는 **컨테이너 안에서 격자 전체**를 움직입니다.
+
+| Prop             | 움직이는 대상 | 축   | 값                                                  | 기본값    |
+| ---------------- | ------------- | ---- | --------------------------------------------------- | --------- |
+| `justifyItems`   | 칸 안의 자식  | 가로 | `start` `center` `end` `stretch`                    | `stretch` |
+| `alignItems`     | 칸 안의 자식  | 세로 | `start` `center` `end` `stretch`                    | `stretch` |
+| `justifyContent` | 격자 전체     | 가로 | `start` `center` `end` `between` `around` `stretch` | 없음      |
+| `alignContent`   | 격자 전체     | 세로 | `start` `center` `end` `between` `around` `stretch` | 없음      |
+
+`justifyItems`·`alignItems`의 기본값은 `stretch`입니다. 자식이 칸을 가득 채우므로 내용 길이가 달라도 카드 크기가 서로 같아집니다. `center`를 주면 자식이 내용 크기로 줄어들어 칸 가운데에 놓입니다.
+
+<Example name="grid-align" />
+
+`justifyContent`·`alignContent`는 **트랙 합이 컨테이너보다 작을 때만** 보입니다. 열을 `1fr`로 선언하면 트랙이 이미 컨테이너를 가득 채우므로 `justifyContent`는 아무 효과가 없습니다. `px`·`auto`처럼 `fr`이 아닌 값으로 선언했을 때만 남는 공간이 생기고, 그 공간을 어떻게 나눌지가 이 prop입니다.
+
+`between`·`around`는 남는 공간을 트랙 사이에 나눠 넣습니다. `between`은 양 끝을 컨테이너에 붙이고 사이만 벌리고, `around`는 양 끝에도 사이의 절반씩을 둡니다. `stretch`는 공간을 나누는 대신 트랙 자체를 늘리는데, 늘어나는 것은 `auto`로 선언한 트랙뿐이라 `px`·`fr`로만 짠 격자에서는 아무 일도 일어나지 않습니다.
+
+<Example name="grid-justify-content" />
+
+`alignContent`도 같은 조건이라 컨테이너 높이가 행 합보다 커야 합니다. Grid에는 `height`가 없으므로, 세로로 남는 공간을 만들려면 `className`으로 높이를 지정합니다.
+
+## GridItem
+
+`GridItem`은 격자 안에서 자리를 직접 지정할 때 쓰는 자식 컴포넌트입니다. 자리를 지정할 필요가 없으면 `GridItem` 없이 자식을 그대로 넣어도 `autoFlow` 순서대로 배치됩니다.
+
+| 하려는 일              | 쓰는 prop                            | 예                                        |
+| ---------------------- | ------------------------------------ | ----------------------------------------- |
+| 여러 열·행에 걸치기    | `gridColumn` `gridRow`               | `gridColumn="span 2"`                     |
+| 시작·끝 선을 직접 지정 | `gridColumnStart` `gridColumnEnd` 등 | `gridColumnStart="1"` `gridColumnEnd="3"` |
+| 이름 붙인 영역에 넣기  | `gridArea`                           | `gridArea="sidebar"`                      |
+
+같은 축의 자리는 한 방식으로만 정합니다. `gridArea`는 행·열 범위를 한꺼번에, `gridColumn`은 열 범위를 한꺼번에 정하므로, `gridArea`와 `gridColumn`을 함께 주거나 `gridColumn`과 `gridColumnStart`를 함께 주면 어느 쪽이 이길지 보장되지 않습니다.
+
+`GridItem`의 배치 prop도 Grid와 마찬가지로 인라인 CSS 변수(`--grid-column` 등)로 들어갑니다. `style` prop을 직접 넘기면 그 객체가 변수를 통째로 밀어내 자리 지정이 사라지고 자동 배치로 돌아갑니다.
+
+선 번호는 칸이 아니라 칸 사이의 선을 셉니다. 3열 격자의 선은 1부터 4까지이고, 첫 두 칸을 차지하려면 `gridColumnStart="1"`·`gridColumnEnd="3"`입니다. `span` 문법(`"span 2"`)은 끝 선을 세지 않아도 되므로 더 안전합니다.
+
+`GridItem`은 배치만 담당합니다. `gap`·`padding`은 없으므로 안쪽 여백이 필요하면 [Box](/docs/box)나 [Card](/docs/card)를 안에 넣습니다.
+
+## 시맨틱 태그와 역할
+
+`as`는 Grid가 만들어 낼 HTML 태그를 고릅니다. 기본값은 `div`이고 `section`·`article`·`main`·`aside`·`header`·`footer`·`nav`·`span`을 받습니다. `GridItem`도 같은 값을 받으므로, 페이지 뼈대를 격자로 짤 때 컨테이너와 각 영역에 `main`·`header`·`aside`·`footer`를 골라 배치와 의미를 한 요소에서 함께 처리할 수 있습니다.
+
+`role`은 태그만으로 전달되지 않는 의미가 있을 때만 씁니다. `as`로 고른 시맨틱 태그에 같은 뜻의 `role`을 덧붙이는 것은 중복이므로 하지 않습니다.
+
+## Props
+
+### Grid
+
+| Prop                  | 타입                                                                                      | 기본값      | 설명                                  |
+| --------------------- | ----------------------------------------------------------------------------------------- | ----------- | ------------------------------------- |
+| `as`                  | `"div"` `"section"` `"article"` `"main"` `"aside"` `"header"` `"footer"` `"nav"` `"span"` | `"div"`     | 렌더링할 HTML 태그                    |
+| `gridTemplateColumns` | CSS 트랙 문자열 (예: `"repeat(3, 1fr)"`)                                                  | 없음        | 열 템플릿                             |
+| `gridTemplateRows`    | CSS 트랙 문자열 (예: `"auto 160px"`)                                                      | 없음        | 행 템플릿                             |
+| `areas`               | `string` 또는 `string[][]`                                                                | 없음        | 칸에 붙이는 영역 이름                 |
+| `autoFlow`            | `"row"` `"column"` `"rowDense"` `"columnDense"`                                           | `"row"`     | 자리를 지정하지 않은 자식을 채울 방향 |
+| `gap`                 | 스페이싱 토큰 이름 (`"0"`–`"48"`)                                                         | 없음        | 칸 사이 간격                          |
+| `padding`             | 스페이싱 토큰 이름 (`"0"`–`"48"`)                                                         | 없음        | 네 면의 안쪽 여백                     |
+| `justifyItems`        | `"start"` `"center"` `"end"` `"stretch"`                                                  | `"stretch"` | 칸 안에서 자식의 가로 정렬            |
+| `alignItems`          | `"start"` `"center"` `"end"` `"stretch"`                                                  | `"stretch"` | 칸 안에서 자식의 세로 정렬            |
+| `justifyContent`      | `"start"` `"center"` `"end"` `"between"` `"around"` `"stretch"`                           | 없음        | 컨테이너 안에서 격자 전체의 가로 정렬 |
+| `alignContent`        | `"start"` `"center"` `"end"` `"between"` `"around"` `"stretch"`                           | 없음        | 컨테이너 안에서 격자 전체의 세로 정렬 |
+| `role`                | `AriaRole`                                                                                | 없음        | 태그로 전달되지 않는 의미가 있을 때   |
+| `ref`                 | `Ref<HTMLElement>`                                                                        | 없음        | 렌더링된 요소 참조                    |
+
+### GridItem
+
+| Prop              | 타입                                                                                      | 기본값  | 설명                                |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------- |
+| `as`              | `"div"` `"section"` `"article"` `"main"` `"aside"` `"header"` `"footer"` `"nav"` `"span"` | `"div"` | 렌더링할 HTML 태그                  |
+| `gridColumn`      | CSS 문자열 (예: `"span 2"`, `"1 / 3"`)                                                    | 없음    | 열 범위                             |
+| `gridRow`         | CSS 문자열 (예: `"span 2"`)                                                               | 없음    | 행 범위                             |
+| `gridColumnStart` | CSS 문자열 (예: `"1"`)                                                                    | 없음    | 열 시작 선                          |
+| `gridColumnEnd`   | CSS 문자열 (예: `"3"`)                                                                    | 없음    | 열 끝 선                            |
+| `gridRowStart`    | CSS 문자열                                                                                | 없음    | 행 시작 선                          |
+| `gridRowEnd`      | CSS 문자열                                                                                | 없음    | 행 끝 선                            |
+| `gridArea`        | `areas`에 쓴 영역 이름                                                                    | 없음    | 이름으로 지정하는 자리              |
+| `role`            | `AriaRole`                                                                                | 없음    | 태그로 전달되지 않는 의미가 있을 때 |
+| `ref`             | `Ref<HTMLElement>`                                                                        | 없음    | 렌더링된 요소 참조                  |
+
+두 컴포넌트 모두 `className`과 `id`·`onClick`·`aria-*` 같은 나머지 HTML 속성은 렌더링된 요소로 그대로 전달됩니다. 크기나 배경처럼 두 컴포넌트가 다루지 않는 스타일은 `className`으로 지정합니다. 반대로 prop으로 이미 정한 값을 `className`으로 덮으려 하면 안 됩니다. 같은 속성을 양쪽에서 정하면 어느 쪽이 이길지는 class 속성에 쓴 순서가 아니라 스타일시트에 생성된 규칙 순서가 정하므로 보장되지 않습니다. 그 prop을 비워 둔 채 `className`에서만 정합니다.
+
+## 사용 가이드
+
+Grid는 **행과 열을 함께 정해야 할 때** 씁니다. 자식이 두 방향으로 자리를 잡거나, 개수가 유동적이어서 다음 줄로 넘어가야 하거나, 페이지 뼈대처럼 영역에 이름을 붙이는 편이 읽기 쉬운 경우입니다.
+
+| 하려는 일                               | 쓰는 컴포넌트                                   |
+| --------------------------------------- | ----------------------------------------------- |
+| 행과 열을 함께 정하기                   | Grid                                            |
+| 개수가 유동적인 카드를 줄 바꿈으로 놓기 | Grid (`repeat(auto-fill, minmax(...))`)         |
+| 한 방향으로만 늘어놓기                  | [Flex](/docs/flex)                              |
+| 가로 한 줄·세로 한 열로 쌓기            | [HStack](/docs/hstack) · [VStack](/docs/vstack) |
+| 배치 없이 한 덩어리에 여백·폭을 주기    | [Box](/docs/box)                                |
+| 머리글이 있는 표 형태의 데이터 보여주기 | `<table>`                                       |
+
+흔한 오용은 세 가지입니다.
+
+- **한 줄짜리 배치에 쓰기** — 열이 하나뿐이거나 자식이 한 방향으로만 늘어선다면 [Flex](/docs/flex)·[HStack](/docs/hstack)·[VStack](/docs/vstack)이 짧습니다. Grid는 두 방향을 다뤄야 할 때의 선택입니다.
+- **표 데이터를 Grid로 그리기** — 행과 열이 있다고 표가 되지는 않습니다. 머리글과 셀의 관계가 있는 데이터는 `<table>`로 써야 보조 기술이 "3행 2열, 금액" 같은 맥락을 읽어 줍니다.
+- **배치로 순서 바꾸기** — `gridColumn`·`gridArea`·`autoFlow` 모두 그리는 자리만 바꿉니다. 읽는 순서까지 바꾸려면 데이터 순서를 바꿉니다.
+
+## 접근성
+
+키보드·포커스·명암비처럼 공통으로 지켜야 할 것은 [접근성 가이드](/docs/a11y-guide)에 있습니다. Grid에서만 신경 쓸 점은 다음과 같습니다.
+
+- Grid는 그리는 자리만 바꿀 뿐 DOM 순서는 그대로입니다. 탭 이동과 스크린 리더는 DOM 순서를 따르므로, `gridArea`나 선 번호로 자식을 앞뒤로 옮기면 포커스가 화면을 건너뛰게 됩니다. 보이는 순서와 읽는 순서가 같아지도록 자식을 쓰고 배치합니다.
+- `autoFlow="column"`은 DOM 순서를 세로로 먼저 채웁니다. 화면을 가로로 읽으면 행 수만큼 건너뛴 자식들이 한 줄에 모이므로(2행이면 첫째·셋째·다섯째), 가로로 읽히기를 기대하는 내용에는 쓰지 않습니다. 세로로 읽는 것이 자연스러운 묶음에만 씁니다.
+- `rowDense`·`columnDense`는 빈칸을 메우려고 뒤 항목을 앞으로 당깁니다. 어긋나는 정도가 내용에 따라 달라져 예측하기 어려우므로, 순서에 의미가 없는 묶음에만 씁니다.
+- `display: grid`가 들어가는 CSS Grid는 보조 기술에 표로 읽히지 않습니다. 반대로 `role="grid"`는 셀 사이를 방향키로 옮겨 다니는 데이터 그리드를 뜻하므로, 단순 배치에 붙이면 안 됩니다.
+- `gap`으로 만든 시각적 묶음은 보조 기술에 전달되지 않습니다. 묶음 자체에 의미가 있다면 `as`로 시맨틱 태그를 고르거나 제목·`aria-label`로 이름을 붙입니다.
+- `role="list"`를 줬다면 자식에도 `role="listitem"`을 함께 줍니다. 컨테이너에만 역할을 주면 항목 수가 읽히지 않습니다.
+- `as`로 시맨틱 태그를 골랐다면 같은 뜻의 `role`을 덧붙이지 않습니다. `as="nav"`에 `role="navigation"`을 더하는 식의 중복 지정은 불필요합니다.
+
+## 관련 문서
+
+- [Flex](/docs/flex) — 한 방향으로만 늘어놓을 때
+- [HStack](/docs/hstack) · [VStack](/docs/vstack) — 가로 한 줄·세로 한 열 패턴
+- [Box](/docs/box) — 배치 없이 여백·폭만 줄 때, Grid 칸 안에 여백을 줄 때
+- [Card](/docs/card) — 격자에 얹는 카드 표면
+- [스페이싱](/docs/spacing) — `gap`·`padding`에 넣는 여백 스케일
+- [접근성](/docs/a11y-guide) — 순서와 랜드마크에서 지켜야 할 것
