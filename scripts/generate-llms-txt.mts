@@ -56,21 +56,17 @@ interface DocPage {
   body: string;
 }
 
-function demoteHeadings(markdown: string, by: number): string {
-  return markdown.replace(/^(#{1,6})[ \t]+/gm, (_, hashes: string) => {
-    const level = Math.min(6, hashes.length + by);
-    return `${"#".repeat(level)} `;
-  });
-}
-
-function toAbsoluteLinks(markdown: string): string {
-  return markdown.replace(/\]\(\//g, `](${SITE_URL}/`);
-}
-
 function renderPage(page: DocPage): string {
-  const body = toAbsoluteLinks(
-    demoteHeadings(expandComponents(page.body).trim(), 2),
-  );
+  const body = expandComponents(page.body)
+    .trim()
+    .replace(
+      /^(?<fence>`{3,})[^\n]*\n[\s\S]*?^\k<fence>`*[ \t]*\r?$|^(#{1,6})[ \t]+|\]\(\//gm,
+      (match, fence: string | undefined, hashes: string | undefined) => {
+        if (fence) return match;
+        if (hashes) return `${"#".repeat(Math.min(6, hashes.length + 2))} `;
+        return `](${SITE_URL}/`;
+      },
+    );
   const group = page.group ? `${page.group} · ` : "";
   return [
     `### ${group}${page.title}`,
