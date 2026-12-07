@@ -12,7 +12,7 @@ export default function VStackNested() {
       {members.map((member) => (
         <HStack key={member.name} justify="between" gap="16">
           <HStack gap="8">
-            <Avatar name={member.name} size="sm" />
+            <Avatar name={member.name} size="sm" aria-hidden />
             <Text>{member.name}</Text>
           </HStack>
           <Tag>{member.role}</Tag>
