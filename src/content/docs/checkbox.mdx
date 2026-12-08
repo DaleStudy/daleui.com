@@ -3,10 +3,125 @@ Checkbox는 사용자가 하나 이상을 중복 선택할 수 있도록 지원�
 
 ## 기본 사용법
 
-```tsx
-import { Checkbox } from "daleui";
+<Example name="checkbox-basic" />
 
-export function Example() {
-  return <Checkbox name="terms" label="이용약관에 동의합니다" required />;
-}
-```
+## 제어와 비제어
+
+체크 상태를 누가 들고 있느냐에 따라 두 가지로 씁니다.
+
+| 방식   | 넘기는 prop            | 상태를 가진 쪽 | 쓰는 경우                                                 |
+| ------ | ---------------------- | -------------- | --------------------------------------------------------- |
+| 비제어 | `defaultChecked`       | Checkbox       | 제출할 때 폼에서 값을 읽기만 하면 될 때                   |
+| 제어   | `checked` + `onChange` | 부모 컴포넌트  | 체크 여부에 따라 다른 화면이 바뀌거나 직접 검증해야 할 때 |
+
+`onChange`는 이벤트 객체가 아니라 바뀐 뒤의 체크 여부(`boolean`)를 넘겨줍니다. `useState`의 setter를 그대로 넘길 수 있습니다.
+
+<Example name="checkbox-controlled" />
+
+`checked`만 넘기고 `onChange`를 빼면 눌러도 바뀌지 않는 체크박스가 됩니다. 처음 상태만 정하려는 것이라면 `defaultChecked`를 씁니다.
+
+폼으로 제출할 때는 `name`과 `value`가 한 쌍으로 전송됩니다. `value`를 생략하면 `"on"`이 전송되고, 체크하지 않은 체크박스는 전송되지 않습니다.
+
+## 상태
+
+<Example name="checkbox-states" />
+
+`tone`은 `brand`(기본값)와 `neutral` 두 가지이고, 마우스를 올렸을 때의 강조와 포커스 링 색을 바꿉니다. 화면의 주된 액션과 함께 놓일 때는 `brand`, 필터 목록처럼 눈에 덜 띄어야 할 때는 `neutral`을 씁니다.
+
+`disabled`와 `readOnly`는 둘 다 값을 바꿀 수 없게 하지만 나머지 동작이 다릅니다.
+
+| 상태       | 포커스        | 폼 제출           | 쓰는 경우                              |
+| ---------- | ------------- | ----------------- | -------------------------------------- |
+| `disabled` | 받지 않습니다 | 전송되지 않습니다 | 지금은 고를 수 없는 항목               |
+| `readOnly` | 받습니다      | 전송됩니다        | 값은 확정됐지만 읽을 수는 있어야 할 때 |
+
+둘을 함께 주면 `disabled`가 우선합니다.
+
+`invalid`는 테두리·체크 표시·포커스 링을 위험 색조로 바꾸고 `aria-invalid`를 붙입니다. `disabled`와 함께 주면 위험 색조는 적용되지 않습니다.
+
+## 도움말과 오류 메시지
+
+`helperText`와 `errorMessage`는 체크박스 아래 같은 자리에 표시되고 한 번에 하나만 보입니다. `invalid`가 `true`이고 `errorMessage`가 있을 때만 오류 메시지가 도움말을 대신합니다. `errorMessage`만 넘기고 `invalid`를 주지 않으면 오류 문구는 나타나지 않습니다.
+
+아래 예시는 체크하지 않은 채 제출하면 오류 메시지가 나타나고, 체크하는 즉시 도움말로 돌아갑니다.
+
+<Example name="checkbox-error" />
+
+`required`는 레이블에 별표를 붙이면서 입력에 네이티브 `required`도 함께 겁니다. 오류 문구를 직접 띄우려면 예시처럼 `<form>`에 `noValidate`를 줘서 브라우저 기본 검증 말풍선을 끕니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다.
+
+## 레이블
+
+`label`은 체크박스 오른쪽에 표시되고 입력과 연결됩니다. 레이블 글자를 눌러도 체크 상태가 바뀌므로, 작은 네모만 정확히 누를 필요가 없습니다.
+
+`label`은 타입상 생략할 수 있지만 **항상 넘깁니다.** Checkbox는 `aria-label`을 비롯한 다른 HTML 속성을 받지 않으므로, `label`을 생략하면 스크린 리더에서 이름 없는 체크박스가 됩니다. 옆에 따로 둔 텍스트나 [Label](/docs/label) 컴포넌트는 입력과 연결되지 않아 이름이 되지 못합니다.
+
+문구는 체크했을 때 일어나는 일을 긍정문으로 씁니다. "알림을 받지 않습니다"처럼 부정문으로 쓰면 체크와 해제 중 어느 쪽이 켜는 것인지 헷갈립니다.
+
+## 키보드 조작
+
+| 키               | 동작                         |
+| ---------------- | ---------------------------- |
+| <kbd>Tab</kbd>   | 체크박스로 포커스를 옮깁니다 |
+| <kbd>Space</kbd> | 체크 상태를 바꿉니다         |
+
+<kbd>Enter</kbd>는 체크 상태를 바꾸지 않습니다. 폼 안에서는 다른 입력과
+마찬가지로 폼을 제출합니다.
+
+포커스 링은 키보드로 포커스를 옮겼을 때만 그려지고, 마우스로 눌렀을 때는 나타나지 않습니다. `readOnly`인 체크박스는 포커스를 받지만 <kbd>Space</kbd>를 눌러도 바뀌지 않습니다.
+
+## Props
+
+| Prop             | 타입                         | 기본값    | 설명                                             |
+| ---------------- | ---------------------------- | --------- | ------------------------------------------------ |
+| `label`          | `string`                     | 없음      | 체크박스 옆에 표시되는 레이블                    |
+| `name`           | `string`                     | 없음      | 폼 제출에 쓰이는 이름                            |
+| `value`          | `string`                     | `"on"`    | 체크된 상태로 제출될 때 전송되는 값              |
+| `checked`        | `boolean`                    | 없음      | 제어 모드의 체크 여부                            |
+| `defaultChecked` | `boolean`                    | `false`   | 비제어 모드의 초기 체크 여부                     |
+| `onChange`       | `(checked: boolean) => void` | 없음      | 체크 상태가 바뀔 때 호출                         |
+| `tone`           | `"brand"` `"neutral"`        | `"brand"` | 색조                                             |
+| `required`       | `boolean`                    | `false`   | 필수 여부. 레이블에 별표를 붙입니다              |
+| `invalid`        | `boolean`                    | `false`   | 오류 상태 여부                                   |
+| `disabled`       | `boolean`                    | `false`   | 비활성화 여부                                    |
+| `readOnly`       | `boolean`                    | `false`   | 읽기 전용 여부                                   |
+| `helperText`     | `string`                     | 없음      | 체크박스 아래 도움말                             |
+| `errorMessage`   | `string`                     | 없음      | `invalid`일 때 `helperText` 대신 표시되는 메시지 |
+| `ref`            | `Ref<HTMLInputElement>`      | 없음      | 내부 `<input type="checkbox">` 참조              |
+
+`className`·`id`·`aria-*` 같은 나머지 HTML 속성은 받지 않습니다.
+
+## 사용 가이드
+
+Checkbox는 **다른 선택과 무관하게 켜고 끄는 항목 하나**에 씁니다. 약관 동의, "로그인 상태 유지" 같은 설정이 대표적입니다.
+
+| 하려는 일                             | 쓰는 컴포넌트                        |
+| ------------------------------------- | ------------------------------------ |
+| 독립된 항목 하나를 켜고 끄기          | Checkbox                             |
+| 한 질문에 딸린 선택지에서 여럿 고르기 | [CheckboxGroup](/docs/checkboxgroup) |
+| 선택지 중 하나만 고르기 (5개 이하)    | [RadioGroup](/docs/radiogroup)       |
+| 선택지 중 하나만 고르기 (6개 이상)    | [Select](/docs/select)               |
+
+흔한 오용은 세 가지입니다.
+
+- **한 질문의 선택지를 Checkbox 여러 개로 늘어놓기** — 그룹 레이블이 없어 무엇에 대한 선택지인지 전달되지 않고, 값도 하나씩 따로 관리해야 합니다. [CheckboxGroup](/docs/checkboxgroup)이 레이블과 값 목록을 묶어 줍니다.
+- **하나만 골라야 하는 선택지에 쓰기** — 체크박스는 여럿을 고를 수 있다는 뜻으로 읽힙니다. 하나만 고르는 선택지는 [RadioGroup](/docs/radiogroup)입니다.
+- **누르는 즉시 실행되는 동작에 쓰기** — 체크박스는 값을 고르는 컨트롤이라, 사용자는 제출해야 반영된다고 기대합니다. 누르자마자 무언가 실행돼야 한다면 [Button](/docs/button)이 맞습니다.
+
+일부만 선택된 상태(indeterminate)는 지원하지 않습니다. `checked`는 `true`·`false`만 받습니다.
+
+## 접근성
+
+키보드·포커스·명암비처럼 공통으로 지켜야 할 것은 [접근성 가이드](/docs/a11y-guide)에 있습니다. Checkbox에서만 신경 쓸 점은 다음과 같습니다.
+
+- 네이티브 `<input type="checkbox">`로 렌더링되므로 역할과 체크 상태는 따로 지정하지 않아도 전달됩니다.
+- 이름은 `label`로만 줄 수 있습니다. `aria-label`을 받지 않으므로 `label`을 생략하지 않습니다.
+- `helperText`·`errorMessage`는 `aria-describedby`로 연결되어 체크박스에 포커스가 갈 때 함께 읽힙니다. 포커스가 다른 곳에 있는 동안 나타난 오류는 읽히지 않으므로, 제출에서 걸렸다면 포커스를 체크박스로 옮기거나 [라이브 리전](/docs/a11y-guide#변화-알리기)으로 알립니다.
+- `invalid`는 색으로만 드러납니다. 색을 구분하기 어려운 사용자도 알 수 있도록 `errorMessage`를 함께 넘깁니다.
+- `disabled`인 체크박스는 포커스를 받지 않아 키보드 사용자가 그 존재를 지나치기 쉽습니다. 왜 고를 수 없는지 알려야 한다면 `readOnly`와 `helperText`를 씁니다.
+
+## 관련 문서
+
+- [CheckboxGroup](/docs/checkboxgroup) — 한 질문에 딸린 선택지에서 여럿을 고를 때
+- [RadioGroup](/docs/radiogroup) — 선택지 중 하나만 고를 때
+- [폼 패턴](/docs/form-patterns) — 레이블·도움말·오류 메시지를 쓰는 공통 규칙
+- [접근성](/docs/a11y-guide) — 컴포넌트가 자동으로 붙이는 속성과 직접 채워야 하는 것
