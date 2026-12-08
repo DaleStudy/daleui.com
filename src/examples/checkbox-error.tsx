@@ -1,19 +1,25 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { Button, Checkbox, VStack } from "daleui";
 
 export default function CheckboxError() {
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const checkboxRef = useRef<HTMLInputElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
+
+    if (!agreed) {
+      checkboxRef.current?.focus();
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate>
       <VStack align="left" gap="16">
         <Checkbox
+          ref={checkboxRef}
           name="terms"
           label="이용약관에 동의합니다"
           required

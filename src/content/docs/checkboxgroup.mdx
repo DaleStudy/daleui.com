@@ -45,7 +45,7 @@ CheckboxGroup은 그룹을 감싸는 `CheckboxGroup`과 선택지 하나를 나�
 
 `invalid`가 `true`이고 `errorMessage`가 있을 때만 오류 메시지가 `helperText`를 대신합니다. `invalid`는 모든 항목의 테두리도 함께 위험 색조로 바꿉니다.
 
-아래 예시는 아무것도 고르지 않고 제출하면 오류 메시지가 나타나고, 하나라도 고르면 도움말로 돌아갑니다.
+아래 예시는 아무것도 고르지 않고 제출하면 오류 메시지가 나타나면서 포커스가 첫 항목으로 옮겨 가고, 하나라도 고르면 도움말로 돌아갑니다.
 
 <Example name="checkboxgroup-validation" />
 
@@ -118,7 +118,7 @@ CheckboxGroup은 **선택지가 2~5개이고 여럿을 고를 수 있는 질문*
 - 그룹은 `role="group"`으로 렌더링되고 `label`이 그 이름이 됩니다. 스크린 리더는 사용자가 그룹 안으로 들어올 때 그룹 이름을 먼저 읽고 이어서 항목 이름을 읽습니다. 그룹 이름은 매번 반복되지 않으므로, 항목 레이블은 그룹 레이블 없이도 뜻이 통하게 씁니다.
 - `helperText`·`errorMessage`는 `aria-describedby`로 각 항목이 아니라 그룹에 연결됩니다. 그룹에 들어올 때 한 번 읽힙니다.
 - `invalid`는 각 항목의 `aria-invalid`로 전달됩니다.
-- `required`는 그룹 이름에 스크린 리더용 "(필수)"를 덧붙입니다. 각 항목에 `aria-required`가 붙지는 않습니다.
+- `required`는 그룹 이름에 스크린 리더용 "(필수)"를 덧붙입니다. 각 항목은 필수로 표시되지 않습니다(`aria-required`는 `false`로 남습니다).
 - 항목마다 <kbd>Tab</kbd> 정지점이 하나씩 있고 <kbd>Space</kbd>로 체크 상태를 바꿉니다. [RadioGroup](/docs/radiogroup)과 달리 방향키로는 이동하지 않습니다.
 
 ## 관련 문서

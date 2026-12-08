@@ -1,19 +1,25 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { Button, CheckboxGroup, VStack } from "daleui";
 
 export default function CheckboxGroupValidation() {
   const [values, setValues] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const groupRef = useRef<HTMLDivElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
+
+    if (values.length === 0) {
+      groupRef.current?.querySelector("input")?.focus();
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate>
       <VStack align="left" gap="16">
         <CheckboxGroup
+          ref={groupRef}
           name="interests"
           label="관심 분야"
           required
