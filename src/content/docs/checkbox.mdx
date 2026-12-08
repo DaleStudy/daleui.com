@@ -47,13 +47,13 @@ Checkbox는 사용자가 하나 이상을 중복 선택할 수 있도록 지원�
 
 <Example name="checkbox-error" />
 
-`required`는 레이블에 별표를 붙이면서 입력에 네이티브 `required`도 함께 겁니다. 오류 문구를 직접 띄우려면 예시처럼 `<form>`에 `noValidate`를 줘서 브라우저 기본 검증 말풍선을 끕니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다.
+`required`는 레이블에 별표를 붙이면서 입력에 네이티브 `required`도 함께 겁니다. 오류 문구를 직접 띄우려면 예시처럼 `<form>`에 `noValidate`를 줘서 브라우저 기본 검증 말풍선을 끕니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따르되, Checkbox는 `onBlur`를 받지 않으므로 제출할 때 처음 검사합니다.
 
 ## 레이블
 
 `label`은 체크박스 오른쪽에 표시되고 입력과 연결됩니다. 레이블 글자를 눌러도 체크 상태가 바뀌므로, 작은 네모만 정확히 누를 필요가 없습니다.
 
-`label`은 타입상 생략할 수 있지만 기본적으로 넘깁니다. Checkbox는 `aria-label`과 `id`를 비롯한 다른 HTML 속성을 받지 않으므로, `label`을 생략하고 옆에 텍스트만 따로 두면 스크린 리더에서 이름 없는 체크박스가 됩니다. 레이블을 체크박스 오른쪽이 아닌 곳에 둬야 한다면 `label`을 빼고 [Label](/docs/label)로 Checkbox를 감쌉니다. 이때 Checkbox의 `required`는 별표를 그리지 않으므로 필수 표기는 Label의 `required`로 합니다. 감싼 Checkbox에는 `helperText`·`errorMessage`를 넘기지 않습니다. 문구가 레이블 안에 그려져 체크박스의 이름에 섞이고, 문구를 눌러도 체크 상태가 바뀝니다.
+`label`은 타입상 생략할 수 있지만 기본적으로 넘깁니다. Checkbox는 `aria-label`과 `id`를 비롯한 다른 HTML 속성을 받지 않으므로, `label`을 생략하고 옆에 텍스트만 따로 두면 스크린 리더에서 이름 없는 체크박스가 됩니다. 레이블을 체크박스 오른쪽이 아닌 곳에 둬야 한다면 `label`을 빼고 [Label](/docs/label)로 Checkbox를 감쌉니다. 이때 Checkbox의 `required`는 별표를 그리지 않으므로 별표는 Label의 `required`로 그리고, Checkbox의 `required`도 그대로 둡니다. 감싼 Checkbox에는 `helperText`·`errorMessage`를 넘기지 않습니다. 문구가 레이블 안에 그려져 체크박스의 이름에 섞이고, 문구를 눌러도 체크 상태가 바뀝니다.
 
 문구는 체크했을 때 일어나는 일을 긍정문으로 씁니다. "알림을 받지 않습니다"처럼 부정문으로 쓰면 체크와 해제 중 어느 쪽이 켜는 것인지 헷갈립니다.
 

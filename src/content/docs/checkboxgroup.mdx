@@ -21,7 +21,7 @@ CheckboxGroup은 그룹을 감싸는 `CheckboxGroup`과 선택지 하나를 나�
 | 비제어 | `defaultValues`       | CheckboxGroup  | 제출할 때 폼에서 값을 읽기만 하면 될 때         |
 | 제어   | `values` + `onChange` | 부모 컴포넌트  | 선택에 따라 다른 화면이 바뀌거나 직접 검증할 때 |
 
-`onChange`는 이벤트 객체나 방금 누른 항목 하나가 아니라, 바뀐 뒤의 **선택된 값 전체**(`string[]`)를 넘겨줍니다. `useState`의 setter를 그대로 넘길 수 있습니다.
+`onChange`는 이벤트 객체나 방금 누른 항목 하나가 아니라, 바뀐 뒤의 **선택된 값 전체**(`string[]`)를 넘겨줍니다. `useState`의 setter를 그대로 넘길 수 있습니다. `values`는 `onChange`가 넘겨준 값으로 갱신합니다. 받은 값을 버리거나 걸러서 `values`와 달라지면 화면의 체크 표시와 폼으로 전송되는 값이 어긋납니다.
 
 <Example name="checkboxgroup-controlled" />
 
@@ -35,7 +35,7 @@ CheckboxGroup은 그룹을 감싸는 `CheckboxGroup`과 선택지 하나를 나�
 
 <Example name="checkboxgroup-orientation" />
 
-세로 배치가 기본인 것은 항목을 위에서 아래로 훑기 쉽기 때문입니다. 가로 배치는 항목 레이블이 짧고 2~3개일 때만 씁니다. 가로 배치는 줄바꿈되지 않으므로 좁은 화면에서 넘칠 수 있습니다.
+세로 배치가 기본인 것은 항목을 위에서 아래로 훑기 쉽기 때문입니다. 가로 배치는 항목 레이블이 짧고 2~3개일 때만 씁니다. 가로 배치에서는 항목이 다음 줄로 넘어가지 않으므로, 좁은 화면에서는 레이블이 좁게 꺾이거나 넘칠 수 있습니다.
 
 그룹의 `disabled`는 모든 항목을 비활성화하고, `CheckboxGroup.Item`의 `disabled`는 그 항목만 비활성화합니다. 비활성화된 항목은 그룹이 `invalid`여도 위험 색조로 바뀌지 않습니다.
 
@@ -49,7 +49,7 @@ CheckboxGroup은 그룹을 감싸는 `CheckboxGroup`과 선택지 하나를 나�
 
 <Example name="checkboxgroup-validation" />
 
-`required`는 그룹 레이블에 별표를 붙일 뿐 선택 여부를 검사하지 않습니다. "하나 이상 선택" 같은 조건은 예시처럼 `values`의 길이로 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다.
+`required`는 그룹 레이블에 별표를 붙일 뿐 선택 여부를 검사하지 않습니다. "하나 이상 선택" 같은 조건은 예시처럼 `values`의 길이로 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따르되, CheckboxGroup은 `onBlur`를 받지 않으므로 제출할 때 처음 검사합니다.
 
 ## Checkbox 여러 개와의 차이
 
@@ -86,11 +86,11 @@ CheckboxGroup으로 묶으면 그룹 레이블이 생기고, 값이 배열 하�
 
 ### CheckboxGroup.Item
 
-| Prop       | 타입      | 기본값  | 설명                            |
-| ---------- | --------- | ------- | ------------------------------- |
-| `value`    | `string`  | 필수    | 선택됐을 때 값 목록에 들어갈 값 |
-| `children` | `string`  | 없음    | 항목 레이블                     |
-| `disabled` | `boolean` | `false` | 이 항목만 비활성화              |
+| Prop       | 타입      | 기본값  | 설명                                                            |
+| ---------- | --------- | ------- | --------------------------------------------------------------- |
+| `value`    | `string`  | 필수    | 선택됐을 때 값 목록에 들어갈 값                                 |
+| `children` | `string`  | 없음    | 항목 레이블. 생략하면 이름 없는 체크박스가 되므로 항상 넘깁니다 |
+| `disabled` | `boolean` | `false` | 이 항목만 비활성화                                              |
 
 두 컴포넌트 모두 `className`·`id`·`aria-*` 같은 나머지 HTML 속성은 받지 않습니다.
 
@@ -116,7 +116,7 @@ CheckboxGroup은 **여럿을 고를 수 있는 질문**에 씁니다. 선택지�
 키보드·포커스·명암비처럼 공통으로 지켜야 할 것은 [접근성 가이드](/docs/a11y-guide)에 있습니다. CheckboxGroup에서만 신경 쓸 점은 다음과 같습니다.
 
 - 그룹은 `role="group"`으로 렌더링되고 `label`이 그 이름이 됩니다. 스크린 리더는 사용자가 그룹 안으로 들어올 때 그룹 이름을 먼저 읽고 이어서 항목 이름을 읽습니다. 그룹 이름은 매번 반복되지 않으므로, 항목 레이블은 그룹 레이블 없이도 뜻이 통하게 씁니다.
-- `helperText`·`errorMessage`는 `aria-describedby`로 각 항목이 아니라 그룹에 연결됩니다. 그룹에 들어올 때 한 번 읽히고, 그룹 안에서 항목을 옮겨 다니는 동안에는 다시 읽히지 않습니다. 포커스가 이미 그룹 안에 있을 때 나타난 오류는 놓치기 쉬우므로 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
+- `helperText`·`errorMessage`는 `aria-describedby`로 각 항목이 아니라 그룹에 연결됩니다. 그룹에 들어올 때 한 번 읽히고 그룹 안에서 항목을 옮겨 다니는 동안에는 다시 읽히지 않으며, 스크린 리더에 따라서는 그룹 설명을 읽지 않기도 합니다. 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
 - `invalid`는 각 항목의 `aria-invalid`로 전달됩니다. 비활성화된 항목은 제외됩니다.
 - `required`는 그룹 이름에 스크린 리더용 "(필수)"를 덧붙입니다. 각 항목은 필수로 표시되지 않습니다(`aria-required`는 `false`로 남습니다).
 - 항목마다 <kbd>Tab</kbd> 정지점이 하나씩 있고 <kbd>Space</kbd>로 체크 상태를 바꿉니다. [RadioGroup](/docs/radiogroup)과 달리 방향키로는 이동하지 않습니다.
