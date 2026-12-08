@@ -15,6 +15,21 @@ describe("CheckboxError", () => {
     expect(screen.getByRole("checkbox")).toHaveFocus();
   });
 
+  it("체크하면 오류가 도움말로 돌아간다", async () => {
+    const user = userEvent.setup();
+    render(<CheckboxError />);
+
+    await user.click(screen.getByRole("button", { name: "가입하기" }));
+    await user.click(screen.getByRole("checkbox"));
+
+    expect(
+      screen.getByText("동의하지 않으면 가입할 수 없습니다."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("이용약관에 동의해주세요."),
+    ).not.toBeInTheDocument();
+  });
+
   it("실패한 뒤 다시 제출에 성공하면 체크를 풀어도 오류를 띄우지 않는다", async () => {
     const user = userEvent.setup();
     render(<CheckboxError />);
@@ -53,6 +68,9 @@ describe("CheckboxGroupValidation", () => {
     expect(
       screen.getByText("고른 분야의 소식을 메일로 보내드립니다."),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText("관심 분야를 하나 이상 골라주세요."),
+    ).not.toBeInTheDocument();
   });
 
   it("실패한 뒤 다시 제출에 성공하면 선택을 풀어도 오류를 띄우지 않는다", async () => {
