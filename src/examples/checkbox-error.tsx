@@ -3,12 +3,12 @@ import { Button, Checkbox, VStack } from "daleui";
 
 export default function CheckboxError() {
   const [agreed, setAgreed] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
   const checkboxRef = useRef<HTMLInputElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setFailed(!agreed);
 
     if (!agreed) {
       checkboxRef.current?.focus();
@@ -26,7 +26,7 @@ export default function CheckboxError() {
           checked={agreed}
           onChange={setAgreed}
           helperText="동의하지 않으면 가입할 수 없습니다."
-          invalid={submitted && !agreed}
+          invalid={failed && !agreed}
           errorMessage="이용약관에 동의해주세요."
         />
         <Button type="submit">가입하기</Button>

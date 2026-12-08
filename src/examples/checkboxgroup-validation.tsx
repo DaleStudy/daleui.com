@@ -3,12 +3,12 @@ import { Button, CheckboxGroup, VStack } from "daleui";
 
 export default function CheckboxGroupValidation() {
   const [values, setValues] = useState<string[]>([]);
-  const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
   const groupRef = useRef<HTMLDivElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setFailed(values.length === 0);
 
     if (values.length === 0) {
       groupRef.current?.querySelector("input")?.focus();
@@ -26,7 +26,7 @@ export default function CheckboxGroupValidation() {
           values={values}
           onChange={setValues}
           helperText="고른 분야의 소식을 메일로 보내드립니다."
-          invalid={submitted && values.length === 0}
+          invalid={failed && values.length === 0}
           errorMessage="관심 분야를 하나 이상 골라주세요."
         >
           <CheckboxGroup.Item value="frontend">프론트엔드</CheckboxGroup.Item>
