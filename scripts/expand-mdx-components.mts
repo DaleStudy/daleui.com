@@ -2,6 +2,8 @@
  * 문서 MDX의 표·아이콘 목록·코드 탭을 마크다운으로 바꿉니다.
  * llms 파일과 페이지별 Markdown이 같은 변환을 씁니다.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { listIconNames } from "../src/sections/docs/foundations/iconNames.ts";
 import {
   borderWidthTokens,
@@ -43,6 +45,21 @@ function renderJsx(name: string, attrs: string): string {
   const kind = attr(attrs, "kind");
 
   switch (name) {
+    case "Example": {
+      const example = attrs.match(/(?:^|\s)name\s*=\s*(["'])([\w-]+)\1/)?.[2];
+      if (!example) {
+        throw new Error("<Example>의 name에 예제 파일 이름을 지정하세요.");
+      }
+      const source = readFileSync(
+        join(import.meta.dirname, "../src/examples", `${example}.tsx`),
+        "utf8",
+      ).trimEnd();
+      const runs = source.match(/`{3,}/g) ?? [];
+      const fence = "`".repeat(
+        Math.max(2, ...runs.map((run) => run.length)) + 1,
+      );
+      return `${fence}tsx\n${source}\n${fence}`;
+    }
     case "SpacingTable":
       return markdownTable(
         ["토큰", "rem", "px"],
