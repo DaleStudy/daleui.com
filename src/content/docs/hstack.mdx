@@ -2,15 +2,108 @@ HStack은 자식을 가로 한 줄로 배치합니다. [Flex](/docs/flex)에서 
 
 ## 기본 사용법
 
-```tsx
-import { HStack, Icon, Text } from "daleui";
+<Example name="hstack-basic" />
 
-export function Example() {
-  return (
-    <HStack gap="8">
-      <Icon name="check" tone="success" />
-      <Text>저장했습니다</Text>
-    </HStack>
-  );
-}
+## 정렬
+
+`justify`는 가로, `align`은 세로 정렬입니다. HStack은 방향이 가로로 고정되어 있어 [Flex](/docs/flex)의 `start`·`end` 대신 화면에서 보이는 방향 그대로 `left`·`right`·`top`·`bottom`을 씁니다.
+
+| Prop      | 값                                         | 기본값   | 하는 일                                        |
+| --------- | ------------------------------------------ | -------- | ---------------------------------------------- |
+| `justify` | `left` `center` `right` `between` `around` | `left`   | 가로에서 자식을 몰거나 남는 공간을 나눠 줍니다 |
+| `align`   | `top` `center` `bottom` `stretch`          | `center` | 세로에서 자식의 위치나 크기를 맞춥니다         |
+
+기본값 `align="center"` 덕분에 높이가 다른 자식을 나란히 놓아도 세로 가운데가 맞습니다. 아래 예제에서 텍스트와 버튼은 높이가 다르지만 따로 맞추지 않아도 한 줄로 읽힙니다. 자식을 양 끝으로 벌리려면 `justify="between"`을 씁니다. 오른쪽 버튼 묶음처럼 HStack 안에 HStack을 넣으면 묶음마다 간격을 다르게 줄 수 있습니다.
+
+<Example name="hstack-justify" />
+
+자주 쓰는 조합은 다음과 같습니다.
+
+| 하려는 일                               | 조합                |
+| --------------------------------------- | ------------------- |
+| 아이콘과 텍스트를 나란히 놓기           | 기본값 그대로       |
+| 제목은 왼쪽, 버튼은 오른쪽에 붙이기     | `justify="between"` |
+| 버튼 묶음을 오른쪽 끝에 몰기            | `justify="right"`   |
+| 카드 여러 장의 높이를 맞추기            | `align="stretch"`   |
+| 여러 줄 본문 옆 아이콘을 첫 줄에 맞추기 | `align="top"`       |
+
+`between`과 `around`는 자식이 하나뿐이면 각각 `left`, `center`와 같아집니다.
+
+## 역방향
+
+`reversed`를 주면 자식이 오른쪽에서 왼쪽으로 늘어섭니다. DOM 순서는 그대로 두고 그리는 순서만 뒤집으므로, 화면에서 보이는 순서와 탭 순서·스크린 리더가 읽는 순서가 어긋납니다.
+
+<Example name="hstack-reversed" />
+
+위 예제는 코드에서 "저장"이 먼저지만 화면에서는 "취소"가 왼쪽에 옵니다. 탭 키를 누르면 오른쪽의 "저장"에 먼저 포커스가 가고 그다음 왼쪽의 "취소"로 이동합니다.
+
+가로축의 시작점도 함께 뒤집힙니다. 예제에 `justify`를 주지 않았는데도 버튼이 오른쪽 끝에 붙어 있는 것이 그 때문입니다. `reversed`에서는 `justify="left"`가 자식을 오른쪽에, `right`가 왼쪽에 붙입니다.
+
+## Flex를 써야 할 때
+
+HStack은 [Flex](/docs/flex)에 `direction="row"`를 고정하고 기본값과 값 이름만 바꾼 컴포넌트입니다. 같은 배치를 두 컴포넌트로 쓰면 다음과 같습니다.
+
+```tsx
+<HStack gap="8">…</HStack>
+
+<Flex direction="row" align="center" gap="8">…</Flex>
 ```
+
+다음 경우에는 HStack 대신 Flex를 씁니다.
+
+- 한 컨테이너에서 방향을 바꿔야 할 때 — HStack에는 `direction`이 없습니다. 조건에 따라 가로와 세로를 오가야 하면 Flex의 `direction`으로 다룹니다.
+- 교차축을 대부분 늘여 맞출 때 — 높이를 채우려고 매번 `align="stretch"`를 줘야 한다면 기본값이 `stretch`인 Flex가 더 짧습니다.
+
+## 간격과 여백
+
+`gap`은 자식 사이 간격, `padding`은 컨테이너 안쪽 여백이고 둘 다 [스페이싱 토큰](/docs/spacing) 이름을 받습니다. 자식마다 `margin`을 주는 대신 `gap`을 씁니다.
+
+HStack은 줄바꿈(`flex-wrap`)을 지원하지 않습니다. 자식이 많거나 화면이 좁으면 다음 줄로 넘어가는 대신 자식이 줄어들거나 컨테이너를 넘칩니다. 넘칠 만한 묶음이라면 [Grid](/docs/grid)로 열을 선언하거나 `className`으로 줄바꿈을 직접 지정합니다.
+
+## Props
+
+| Prop       | 타입                                                                                      | 기본값     | 설명                               |
+| ---------- | ----------------------------------------------------------------------------------------- | ---------- | ---------------------------------- |
+| `justify`  | `"left"` `"center"` `"right"` `"between"` `"around"`                                      | `"left"`   | 가로 정렬                          |
+| `align`    | `"top"` `"center"` `"bottom"` `"stretch"`                                                 | `"center"` | 세로 정렬                          |
+| `reversed` | `boolean`                                                                                 | `false`    | 가로 역방향 배치 여부              |
+| `gap`      | 스페이싱 토큰 이름 (`"0"`–`"48"`)                                                         | 없음       | 자식 사이 간격                     |
+| `padding`  | 스페이싱 토큰 이름 (`"0"`–`"48"`)                                                         | 없음       | 네 면의 안쪽 여백                  |
+| `as`       | `"div"` `"section"` `"article"` `"main"` `"aside"` `"header"` `"footer"` `"nav"` `"span"` | `"div"`    | 렌더링할 HTML 태그                 |
+| `role`     | `AriaRole`                                                                                | 없음       | 태그만으로 드러나지 않는 역할 지정 |
+| `ref`      | `Ref<HTMLElement>`                                                                        | 없음       | 렌더링된 요소 참조                 |
+
+`gap`·`padding`·`as`·`role`·`ref`는 [Flex](/docs/flex)에서 그대로 물려받은 prop이고, `direction`은 받지 않습니다. `className`과 `id`·`onClick`·`aria-*` 같은 나머지 HTML 속성은 렌더링된 요소로 그대로 전달됩니다.
+
+## 사용 가이드
+
+HStack은 **몇 개 안 되는 자식을 가로 한 줄에 나란히 놓을 때** 씁니다. 아이콘과 텍스트, 아바타와 이름, 버튼 묶음, 제목과 액션이 양 끝에 놓인 헤더가 여기에 해당합니다.
+
+| 하려는 일                            | 쓰는 컴포넌트          |
+| ------------------------------------ | ---------------------- |
+| 아이콘과 텍스트를 가로로 나란히 놓기 | HStack                 |
+| 제목과 본문을 세로로 쌓기            | [VStack](/docs/vstack) |
+| 교차축 정렬·방향 전환을 직접 정하기  | [Flex](/docs/flex)     |
+| 행과 열을 함께 정하기                | [Grid](/docs/grid)     |
+
+자주 보이는 오용은 다음과 같습니다.
+
+- **줄바꿈을 기대하기** — 태그 목록처럼 자식 수가 유동적인 묶음을 HStack에 넣으면 좁은 화면에서 넘칩니다. 접히기를 바란다면 [Grid](/docs/grid)를 씁니다.
+- **reversed로 순서 바꾸기** — 보이는 순서만 바뀌고 읽는 순서와 탭 순서는 그대로입니다. 순서를 바꾸려면 자식 순서를 바꿔 넘깁니다.
+- **빈 요소로 자식을 밀어내기** — 한쪽 자식을 끝으로 보내려고 사이에 빈 `div`를 끼우는 대신 `justify="between"`을 씁니다.
+
+## 접근성
+
+키보드·포커스·명암비처럼 공통으로 지켜야 할 것은 [접근성 가이드](/docs/a11y-guide)에 있습니다. HStack에서만 신경 쓸 점은 다음과 같습니다.
+
+- `reversed`는 시각 순서와 DOM 순서를 어긋나게 합니다. 탭은 DOM 순서대로 이동하므로 포커스가 오른쪽에서 왼쪽으로 거꾸로 움직이고, 스크린 리더도 화면과 다른 순서로 읽습니다.
+- 나란히 놓았다고 해서 묶음으로 읽히지는 않습니다. 묶음 자체에 의미가 있다면 `as`로 시맨틱 태그를 고르거나 `role`을 지정하고, 제목이나 `aria-label`로 이름을 붙입니다. 기본 태그인 `div`에는 `aria-label`만 주면 이름이 전달되지 않습니다.
+- `as`로 `nav`·`main`·`aside`·`footer` 같은 시맨틱 태그를 골랐다면 같은 뜻의 `role`을 덧붙이지 않습니다.
+
+## 관련 문서
+
+- [VStack](/docs/vstack) — 같은 패턴의 세로 버전
+- [Flex](/docs/flex) — 방향과 교차축 정렬을 직접 정해야 할 때
+- [Grid](/docs/grid) — 행과 열을 함께 정해야 하거나 줄바꿈이 필요할 때
+- [스페이싱](/docs/spacing) — `gap`·`padding`에 넣는 여백 스케일
+- [접근성](/docs/a11y-guide) — 순서와 랜드마크에서 지켜야 할 것
