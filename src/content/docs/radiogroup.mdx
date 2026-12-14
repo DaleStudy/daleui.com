@@ -8,20 +8,20 @@ RadioGroup은 상호 배타적인(mutually exclusive) 선택지들로 구성된 
 
 RadioGroup은 그룹을 감싸는 `RadioGroup`과 선택지 하나를 나타내는 `RadioGroup.Item`을 조합해 씁니다. 그룹에는 `name`과 `label`을, 항목에는 `value`를 넘기고 항목의 레이블은 `children`으로 씁니다.
 
-`name`·`tone`·`invalid`·`required`·`disabled`·`readOnly`는 그룹에 한 번만 주면 모든 항목에 전달됩니다. 항목마다 따로 줄 수 있는 것은 `value`와 `disabled`뿐입니다.
+`name`·`tone`·`invalid`·`required`·`disabled`·`readOnly`는 그룹에 한 번만 주면 모든 항목에 전달됩니다. 항목마다 따로 주는 prop은 레이블인 `children`과 `ref`를 빼면 `value`와 `disabled`뿐입니다.
 
 `RadioGroup.Item`은 `RadioGroup` 안에서만 쓸 수 있고, 밖에서 쓰면 오류를 던집니다.
 
 ## 제어와 비제어
 
-선택된 값은 항목의 `value` 문자열 하나로 다룹니다. 비제어는 RadioGroup이, 제어는 부모 컴포넌트가 그 값을 가집니다.
+선택된 값은 `RadioGroup.Item`의 `value` 문자열 하나로 다룹니다. 비제어 방식에서는 RadioGroup이, 제어 방식에서는 부모 컴포넌트가 이 값을 관리합니다.
 
-| 방식   | 넘기는 prop          | 쓰는 경우                                       |
-| ------ | -------------------- | ----------------------------------------------- |
-| 비제어 | `defaultValue`       | 제출할 때 폼에서 값을 읽기만 하면 될 때         |
-| 제어   | `value` + `onChange` | 선택에 따라 다른 화면이 바뀌거나 직접 검증할 때 |
+| 방식   | 넘기는 prop          | 쓰는 경우                                              |
+| ------ | -------------------- | ------------------------------------------------------ |
+| 비제어 | `defaultValue`       | 제출할 때 폼에서 값을 읽기만 하면 될 때                |
+| 제어   | `value` + `onChange` | 선택에 따라 화면의 다른 부분을 바꾸거나 직접 검증할 때 |
 
-`onChange`는 이벤트 객체가 아니라 새로 선택된 항목의 `value`(`string`)를 넘겨줍니다. `useState`의 setter를 그대로 넘길 수 있습니다.
+`onChange`는 이벤트 객체 대신 새로 선택된 항목의 `value`(`string`)를 인자로 받습니다. 그래서 `useState`의 setter를 그대로 넘길 수 있습니다.
 
 <Example name="radiogroup-controlled" />
 
@@ -29,7 +29,7 @@ RadioGroup은 그룹을 감싸는 `RadioGroup`과 선택지 하나를 나타내�
 
 항목의 `value`에 빈 문자열은 쓰지 않습니다. 빈 문자열인 항목은 골라도 `onChange`가 호출되지 않습니다. "선택 안 함" 항목에도 `"none"`처럼 비어 있지 않은 값을 줍니다.
 
-폼으로 제출하면 선택된 항목의 `value` 하나가 그룹의 `name`으로 전송됩니다. 아무것도 고르지 않았다면 그 `name`은 아예 전송되지 않습니다.
+폼으로 제출하면 선택된 항목의 `value` 하나가 그룹의 `name`으로 전송됩니다. 아무것도 고르지 않았다면 그 `name`은 전송되지 않습니다.
 
 ## 배치와 비활성화
 
@@ -37,7 +37,7 @@ RadioGroup은 그룹을 감싸는 `RadioGroup`과 선택지 하나를 나타내�
 
 <Example name="radiogroup-orientation" />
 
-세로 배치가 기본인 것은 항목을 위에서 아래로 훑기 쉽기 때문입니다. 가로 배치는 항목 레이블이 짧고 2~3개일 때만 씁니다. 가로 배치에서는 항목이 다음 줄로 넘어가지 않으므로, 좁은 화면에서는 레이블이 좁게 꺾이거나 넘칠 수 있습니다.
+세로 배치가 기본인 것은 항목을 위에서 아래로 훑기 쉽기 때문입니다. 가로 배치는 항목 레이블이 짧고 2~3개일 때만 씁니다. 가로 배치에서는 항목이 다음 줄로 넘어가지 않으므로, 좁은 화면에서는 레이블이 좁은 폭에서 여러 줄로 줄바꿈되거나 영역 밖으로 넘칠 수 있습니다.
 
 그룹의 `disabled`는 모든 항목을 비활성화하고, `RadioGroup.Item`의 `disabled`는 그 항목만 비활성화합니다. 비활성화된 항목은 그룹이 `invalid`여도 위험 색조로 바뀌지 않습니다.
 
@@ -47,9 +47,9 @@ RadioGroup은 그룹을 감싸는 `RadioGroup`과 선택지 하나를 나타내�
 
 그룹 레이블은 항목 위에, `helperText`·`errorMessage`는 항목 아래에 한 번만 표시됩니다. 항목마다 따로 도움말이나 오류를 달 수는 없으므로, 오류 문구는 "배송 방법을 골라주세요"처럼 그룹 단위로 씁니다.
 
-`invalid`가 `true`이고 `errorMessage`가 있을 때만 오류 메시지가 `helperText`를 대신합니다. `invalid`는 모든 항목의 테두리도 함께 위험 색조로 바꿉니다.
+`invalid`가 `true`이고 `errorMessage`가 있을 때만 오류 메시지가 `helperText`를 대신합니다. `invalid`는 비활성화되지 않은 항목의 테두리를 위험 색조로 바꿉니다.
 
-아래 예시는 아무것도 고르지 않고 제출하면 오류 메시지가 나타나면서 포커스가 첫 항목으로 옮겨 가고, 하나를 고르면 도움말로 돌아갑니다.
+아래 예시에서 아무것도 고르지 않고 제출하면 오류 메시지가 나타나고 포커스가 첫 항목으로 옮겨 갑니다. 그 뒤 하나를 고르면 오류 메시지 대신 도움말이 다시 표시됩니다.
 
 <Example name="radiogroup-validation" />
 
@@ -73,7 +73,7 @@ RadioGroup은 그룹 전체가 <kbd>Tab</kbd> 정지점 하나이고, 그룹 안
 
 ## 단일 선택 UI 고르기
 
-하나만 고르는 질문은 RadioGroup과 [Select](/docs/select) 중에서, 여럿을 고를 수 있는 질문은 [CheckboxGroup](/docs/checkboxgroup)으로 갑니다.
+하나만 고르는 질문에는 RadioGroup이나 [Select](/docs/select)를, 여럿을 고를 수 있는 질문에는 [CheckboxGroup](/docs/checkboxgroup)을 씁니다.
 
 |                  | RadioGroup           | Select      | CheckboxGroup        |
 | ---------------- | -------------------- | ----------- | -------------------- |
@@ -83,7 +83,7 @@ RadioGroup은 그룹 전체가 <kbd>Tab</kbd> 정지점 하나이고, 그룹 안
 | 차지하는 공간    | 선택지 수만큼 늘어남 | 한 줄       | 선택지 수만큼 늘어남 |
 | 값의 형태        | `string`             | `string`    | `string[]`           |
 
-RadioGroup과 Select 사이에서는 **선택지를 서로 비교해야 하는지**로 고릅니다. 요금제나 배송 방법처럼 옵션을 나란히 놓고 견줘야 한다면 개수가 조금 많아도 RadioGroup이 낫고, 국가나 연도처럼 사용자가 이미 답을 알고 찾기만 하면 되는 목록은 Select가 낫습니다.
+RadioGroup과 Select 사이에서는 **선택지를 서로 비교해야 하는지**로 고릅니다. 요금제나 배송 방법처럼 옵션을 나란히 놓고 견줘야 한다면 개수가 조금 많아도 RadioGroup을 쓰고, 국가나 연도처럼 사용자가 이미 답을 알고 찾기만 하면 되는 목록에는 Select를 씁니다.
 
 RadioGroup과 CheckboxGroup은 모양이 비슷해도 뜻이 다릅니다. 원형은 하나만, 사각형은 여럿을 고를 수 있다는 뜻으로 읽히므로, 고를 수 있는 개수에 맞는 쪽을 씁니다.
 
@@ -131,11 +131,11 @@ RadioGroup은 **하나만 고를 수 있고, 선택지를 모두 보여줘야 �
 | 선택지에서 여럿 고르기             | [CheckboxGroup](/docs/checkboxgroup) |
 | 독립된 항목 하나를 켜고 끄기       | [Checkbox](/docs/checkbox)           |
 
-흔한 오용은 네 가지입니다.
+자주 보이는 오용은 다음과 같습니다.
 
-- **여럿을 고를 수 있는 질문에 쓰기** — 라디오는 하나만 고를 수 있다는 뜻으로 읽힙니다. 여럿을 고르는 질문은 [CheckboxGroup](/docs/checkboxgroup)입니다.
-- **켜고 끄는 설정에 "예"·"아니오" 두 항목 쓰기** — 동의나 설정 하나를 켜고 끄는 것이라면 [Checkbox](/docs/checkbox) 하나로 충분합니다. 두 선택지가 "개인"·"사업자"처럼 대등할 때만 RadioGroup을 씁니다.
-- **고르지 않아도 되는 질문에 기본값 없이 쓰기** — 한 번 고르면 되돌릴 수 없습니다. "선택 안 함" 항목을 두거나, 가장 흔한 답을 `defaultValue`로 미리 골라 둡니다.
+- **여럿을 고를 수 있는 질문에 쓰기** — 라디오는 하나만 고를 수 있다는 뜻으로 읽힙니다. 여럿을 고르는 질문에는 [CheckboxGroup](/docs/checkboxgroup)을 씁니다.
+- **켜고 끄는 설정에 "예"·"아니오" 두 항목 쓰기** — 동의나 설정 하나를 켜고 끄는 것이라면 [Checkbox](/docs/checkbox) 하나를 씁니다. 두 선택지가 "개인"·"사업자"처럼 대등할 때만 RadioGroup을 씁니다.
+- **고르지 않아도 되는 질문에 기본값 없이 쓰기** — "선택 안 함" 항목을 두거나, 가장 흔한 답을 `defaultValue`로 미리 골라 둡니다.
 - **그룹 레이블에 지시문만 쓰기** — "선택하세요"만으로는 무엇을 고르는지 알 수 없습니다. "배송 방법"처럼 고르는 대상을 적고, 조건은 `helperText`로 씁니다.
 
 ## 접근성
@@ -147,7 +147,7 @@ RadioGroup은 **하나만 고를 수 있고, 선택지를 모두 보여줘야 �
 - `helperText`·`errorMessage`는 `aria-describedby`로 각 항목이 아니라 그룹에 연결됩니다. 그룹에 들어올 때 한 번 읽히고 그룹 안에서 항목을 옮겨 다니는 동안에는 다시 읽히지 않으며, 스크린 리더에 따라서는 그룹 설명을 읽지 않기도 합니다. 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
 - `invalid`와 `required`는 각 항목의 `aria-invalid`·`aria-required`로 전달됩니다.
 - `orientation`은 그룹의 `aria-orientation`으로도 전달됩니다.
-- 그룹 전체가 <kbd>Tab</kbd> [정지점](/docs/a11y-guide#키보드-정지점) 하나입니다. 항목마다 정지점이 있는 [CheckboxGroup](/docs/checkboxgroup)과 다르므로, 한 화면에 둘을 함께 쓸 때는 [키보드 동작](#키보드-동작)이 다르다는 점을 염두에 둡니다.
+- 그룹 전체가 <kbd>Tab</kbd> [정지점](/docs/a11y-guide#키보드-정지점) 하나입니다. 항목마다 정지점이 있는 [CheckboxGroup](/docs/checkboxgroup)과 다릅니다. 키별 동작은 [키보드 동작](#키보드-동작)에 있습니다.
 - 그룹 레이블을 누르면 선택된 항목으로, 선택된 항목이 없으면 첫 항목으로 포커스가 옮겨 갑니다.
 
 ## 관련 문서
