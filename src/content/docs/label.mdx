@@ -17,7 +17,7 @@ Label은 입력 요소(TextInput, Select, Checkbox 등)에 이름을 부여해 �
 
 ## htmlFor로 연결하기
 
-라벨과 입력 요소가 DOM에서 떨어져 있으면 `children`으로 감쌀 수 없습니다. 이때는 입력 요소에 `id`를 주고 같은 값을 `htmlFor`에 넘깁니다. 라벨을 입력 왼쪽에 두는 가로 배치가 대표적입니다.
+라벨을 입력 왼쪽에 두는 가로 배치처럼 라벨과 입력 요소가 DOM에서 떨어져 있으면 `children`으로 감쌀 수 없습니다. 이때는 입력 요소에 `id`를 주고 같은 값을 `htmlFor`에 넘깁니다.
 
 <Example name="label-htmlfor" />
 
@@ -39,7 +39,7 @@ Label은 입력 요소(TextInput, Select, Checkbox 등)에 이름을 부여해 �
 
 ## 내장 label과 Label
 
-[TextInput](/docs/textinput)·[PasswordInput](/docs/passwordinput)·[Select](/docs/select)는 `label` prop을 받으면 안에서 Label을 렌더링하고, `htmlFor`·`required`·`disabled`를 입력 요소와 자동으로 맞춥니다. 라벨이 입력 바로 위에 오는 일반적인 필드라면 `label` prop이면 충분하고, Label을 직접 쓸 일이 없습니다.
+[TextInput](/docs/textinput)·[PasswordInput](/docs/passwordinput)·[Select](/docs/select)는 `label` prop을 받으면 안에서 Label을 렌더링하고, `htmlFor`·`required`·`disabled`를 입력 요소와 자동으로 맞춥니다. 라벨이 입력 바로 위에 오는 일반적인 필드라면 Label을 따로 쓰지 않고 `label` prop만 넘기면 됩니다.
 
 | 상황                                      | 쓰는 것               |
 | ----------------------------------------- | --------------------- |
