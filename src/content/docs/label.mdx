@@ -39,7 +39,7 @@ Label은 입력 요소(TextInput, Select, Checkbox 등)에 이름을 부여해 �
 
 ## 내장 label과 Label
 
-[TextInput](/docs/textinput)·[PasswordInput](/docs/passwordinput)·[Select](/docs/select)는 `label` prop을 받으면 안에서 Label을 렌더링하고, `htmlFor`·`required`·`disabled`를 입력 요소와 자동으로 맞춥니다. 라벨이 입력 바로 위에 오는 일반적인 필드라면 Label을 따로 쓰지 않고 `label` prop만 넘기면 됩니다.
+[TextInput](/docs/textinput)·[PasswordInput](/docs/passwordinput)·[Select](/docs/select)는 `label` prop을 받으면 안에서 Label을 렌더링하고 `htmlFor`로 입력 요소와 연결합니다. `required`·`disabled`도 라벨과 입력 요소에 자동으로 맞춰지므로, 앞의 '필수와 비활성화' 절처럼 양쪽에 같은 값을 따로 넘기지 않아도 됩니다. 라벨이 입력 바로 위에 오는 일반적인 필드라면 Label을 따로 쓰지 않고 `label` prop만 넘기면 됩니다.
 
 | 상황                                      | 쓰는 것               |
 | ----------------------------------------- | --------------------- |
