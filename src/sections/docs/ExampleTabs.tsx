@@ -31,4 +31,8 @@ const stage = css({
     paddingBottom: "0",
     borderBottom: "none",
   },
+  /** 본문 구분선의 위아래 여백이 예제 안의 Divider까지 따라오면 예제에서 준 간격이 가려집니다. */
+  "& hr": {
+    marginY: "0",
+  },
 });
