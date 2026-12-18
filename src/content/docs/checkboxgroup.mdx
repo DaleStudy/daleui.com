@@ -49,7 +49,7 @@ CheckboxGroup은 항목들을 감싸는 `CheckboxGroup`과 선택지 하나를 �
 
 <Example name="checkboxgroup-validation" />
 
-`required`는 그룹 레이블에 별표를 붙이는 등 그룹이 필수임을 표시할 뿐, 선택 여부는 검사하지 않습니다. "하나 이상 선택" 같은 조건은 예시처럼 `values`의 길이로 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다. 다만 CheckboxGroup은 `onBlur`를 받지 않으므로 포커스가 그룹을 벗어날 때가 아니라 제출할 때 이 조건을 처음 검사합니다.
+`required`는 그룹 레이블에 별표를 붙이는 등 그룹이 필수임을 표시할 뿐, 선택 여부는 검사하지 않습니다. "하나 이상 선택" 같은 조건은 예시처럼 `values`의 길이로 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다. 다만 CheckboxGroup은 `onBlur`를 받지 않아 포커스가 그룹을 벗어날 때 검사를 연결할 수 없으므로, 이 조건은 제출할 때 처음 검사합니다.
 
 ## Checkbox 여러 개와의 차이
 
@@ -119,7 +119,7 @@ CheckboxGroup은 **여럿을 고를 수 있는 질문**에 씁니다. 선택지�
 - `helperText`·`errorMessage`는 `aria-describedby`로 각 항목이 아니라 그룹에 연결됩니다. 그룹에 들어올 때 한 번 읽히고, 그룹 안에서 항목 사이를 옮길 때는 다시 읽히지 않습니다. 다만 그룹에 들어올 때도 이 설명을 읽지 않는 스크린 리더가 있으므로, 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
 - `invalid`는 각 항목의 `aria-invalid`로 전달됩니다. 비활성화된 항목은 제외됩니다.
 - `required`는 그룹 이름에 스크린 리더용 "(필수)"를 덧붙입니다. 각 항목은 필수로 표시되지 않습니다(`aria-required`는 `false`로 남습니다).
-- 항목마다 <kbd>Tab</kbd> 정지점이 하나씩 있습니다. 포커스를 받은 항목에서 <kbd>Space</kbd>를 누르면 해제된 항목은 선택되고, 선택된 항목은 해제됩니다. [RadioGroup](/docs/radiogroup)과 달리 방향키로는 항목 사이에서 포커스가 옮겨 가지 않습니다.
+- 항목마다 <kbd>Tab</kbd> 정지점이 하나씩 있습니다. 포커스를 받은 항목에서 <kbd>Space</kbd>를 누르면 그 항목이 해제 상태일 때는 선택되고, 선택 상태일 때는 해제됩니다. [RadioGroup](/docs/radiogroup)과 달리 방향키로는 항목 사이에서 포커스가 옮겨 가지 않습니다.
 
 ## 관련 문서
 
