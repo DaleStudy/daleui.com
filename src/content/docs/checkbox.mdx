@@ -47,7 +47,7 @@ Checkbox는 사용자가 하나 이상을 중복 선택할 수 있도록 지원�
 
 <Example name="checkbox-error" />
 
-`required`는 레이블에 별표를 붙이면서 입력에 네이티브 `required`도 함께 겁니다. 오류 문구를 직접 띄우려면 예시처럼 `<form>`에 `noValidate`를 줘서 브라우저 기본 검증 말풍선을 끕니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다. 다만 Checkbox는 `onBlur`를 받지 않아 포커스가 벗어날 때는 검사할 수 없으므로, 제출할 때 처음 검사합니다.
+`required`는 레이블에 별표를 붙이면서 입력에 네이티브 `required`도 함께 겁니다. 오류 문구를 직접 띄우려면 예시처럼 `<form>`에 `noValidate`를 줘서 브라우저 기본 검증 말풍선을 끕니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다. 다만 Checkbox는 `onBlur`를 받지 않아 포커스가 벗어날 때는 검사할 수 없습니다. 체크 여부는 폼 제출 처리에서 처음 검사합니다.
 
 ## 레이블
 
