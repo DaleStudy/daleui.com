@@ -13,7 +13,7 @@ TextInput은 사용자가 이름, 이메일, 검색어 등 텍스트 정보를 �
 | 비제어 | `defaultValue`       | 제출할 때 폼에서 값을 읽기만 하면 될 때                  |
 | 제어   | `value` + `onChange` | 입력값에 따라 화면의 다른 부분을 바꾸거나 직접 검증할 때 |
 
-`onChange`는 `<input>`의 `onChange`와 같이 이벤트 객체를 인자로 받습니다. 입력값은 `event.target.value`로 읽습니다. 바뀐 값을 바로 받는 [Checkbox](/docs/checkbox)·[RadioGroup](/docs/radiogroup)의 `onChange`와 다릅니다.
+`onChange`는 `<input>`의 `onChange`처럼 이벤트 객체를 인자로 받고, 입력값은 `event.target.value`로 읽습니다. 이벤트 객체 대신 바뀐 값을 인자로 받는 [Checkbox](/docs/checkbox)·[RadioGroup](/docs/radiogroup)의 `onChange`와 다릅니다.
 
 <Example name="textinput-controlled" />
 
@@ -27,7 +27,7 @@ TextInput은 사용자가 이름, 이메일, 검색어 등 텍스트 정보를 �
 
 <Example name="textinput-icons" />
 
-아이콘은 장식입니다. `aria-hidden`이 붙어 스크린 리더가 읽지 않고, 눌러도 아무 일도 일어나지 않습니다. 그래서 아이콘이 알리는 뜻은 글로도 함께 적습니다. 위 예시의 닉네임 필드는 체크 아이콘이 알리는 내용을 `helperText`에도 적었습니다.
+아이콘은 눌러도 아무 일도 일어나지 않는 장식입니다. `aria-hidden`이 붙어 스크린 리더가 읽지 않으므로, 아이콘이 알리는 뜻은 글로도 함께 적습니다. 위 예시의 닉네임 필드는 체크 아이콘이 알리는 내용을 `helperText`에도 적었습니다.
 
 지우기나 검색 실행처럼 누를 수 있는 아이콘이 필요하면 TextInput 옆에 [Button](/docs/button)을 따로 둡니다.
 
@@ -134,7 +134,7 @@ TextInput은 **한 줄짜리 글을 직접 입력받을 때** 씁니다.
 - 네이티브 `<input>`으로 렌더링됩니다. `label`은 `<label>`로 연결되어 입력의 이름이 되고, 레이블을 누르면 입력으로 포커스가 옮겨 갑니다.
 - `label`을 생략했다면 `aria-label`이나 [Label](/docs/label)로 이름을 붙입니다. 이름이 없으면 스크린 리더 사용자가 무엇을 입력하는 칸인지 알 수 없습니다.
 - `helperText`·`errorMessage`는 `aria-describedby`로 입력에 연결되어, 입력에 포커스가 갈 때 함께 읽힙니다. `aria-describedby`를 직접 넘기면 그 값 뒤에 도움말의 `id`가 덧붙으므로, 필드 밖에 있는 설명도 함께 연결할 수 있습니다.
-- 포커스가 다른 곳에 있을 때 나타난 오류는 그 순간 스크린 리더가 읽지 않습니다. 제출 검증에서 오류가 나면 포커스를 입력으로 옮기고, 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
+- 포커스가 다른 곳에 있을 때 나타난 오류는 그 순간 스크린 리더가 읽지 않습니다. 제출할 때 검사해서 오류가 나면 오류가 난 입력으로 포커스를 직접 옮기고, 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
 - `invalid`는 화면에서는 색으로만 드러납니다. `aria-invalid`로 보조 기술에는 전달되지만, 색을 구분하기 어려운 사용자도 알 수 있도록 `errorMessage`를 함께 넘깁니다.
 - `leadingIcon`·`trailingIcon`은 스크린 리더가 읽지 않습니다. 아이콘이 전하는 뜻은 `label`이나 `helperText`에도 적습니다.
 - `disabled`인 입력은 포커스를 받지 않아 키보드 사용자가 놓치기 쉽습니다. 사용자가 포커스를 옮겨 값을 읽거나 복사할 수 있어야 한다면 `readOnly`를 씁니다.
