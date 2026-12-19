@@ -21,7 +21,7 @@ CheckboxGroup은 항목들을 감싸는 `CheckboxGroup`과 선택지 하나를 �
 | 비제어 | `defaultValues`       | 제출할 때 폼에서 값을 읽기만 하면 될 때                |
 | 제어   | `values` + `onChange` | 선택에 따라 화면의 다른 부분을 바꾸거나 직접 검증할 때 |
 
-`onChange`는 이벤트 객체나 방금 누른 항목 하나 대신, 바뀐 뒤의 **선택된 값 전체**(`string[]`)를 인자로 받습니다. 그래서 `useState`의 setter를 그대로 넘길 수 있습니다. 제어 방식에서는 부모 컴포넌트가 `onChange`로 받은 배열을 그대로 `values`에 넣어 갱신합니다. 받은 배열을 버리거나 일부를 걸러 내 `values`가 그 배열과 달라지면, 화면의 체크 표시와 폼으로 전송되는 값이 어긋납니다.
+`onChange`는 이벤트 객체나 방금 누른 항목 하나 대신, 바뀐 뒤의 **선택된 값 전체**(`string[]`)를 인자로 받습니다. 그래서 제어 방식에서는 부모 컴포넌트의 `useState` setter를 `onChange`에 그대로 넘기고, 그 상태를 `values`에 넣어 선택 상태를 갱신할 수 있습니다. 받은 배열을 버리거나 일부를 걸러 내 `values`가 그 배열과 달라지면, 화면의 체크 표시와 폼으로 전송되는 값이 어긋납니다.
 
 <Example name="checkboxgroup-controlled" />
 
@@ -49,7 +49,7 @@ CheckboxGroup은 항목들을 감싸는 `CheckboxGroup`과 선택지 하나를 �
 
 <Example name="checkboxgroup-validation" />
 
-`required`는 그룹 레이블에 별표를 붙이는 등 그룹이 필수임을 표시할 뿐, 선택 여부는 검사하지 않습니다. "하나 이상 선택" 같은 조건은 예시처럼 `values`의 길이로 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다. 다만 CheckboxGroup은 `onBlur`를 받지 않아 포커스가 그룹을 벗어날 때 검사를 연결할 수 없으므로, 이 조건은 제출할 때 처음 검사합니다.
+`required`는 그룹 레이블에 별표를 붙이는 등 그룹이 필수임을 표시할 뿐, 선택 여부는 검사하지 않습니다. "하나 이상 선택" 같은 조건은 예시처럼 `values`의 길이로 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다. 다만 CheckboxGroup은 `onBlur`를 받지 않아 포커스가 그룹을 벗어나는 시점에는 검사를 연결할 수 없습니다. 그래서 직접 작성한 검사는 제출할 때 처음 실행합니다.
 
 ## Checkbox 여러 개와의 차이
 
