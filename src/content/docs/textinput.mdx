@@ -133,7 +133,7 @@ TextInput은 **한 줄짜리 글을 직접 입력받을 때** 씁니다.
 
 - 네이티브 `<input>`으로 렌더링됩니다. `label`은 `<label>`로 연결되어 입력의 이름이 되고, 레이블을 누르면 입력으로 포커스가 옮겨 갑니다.
 - `label`을 생략했다면 `aria-label`이나 [Label](/docs/label)로 이름을 붙입니다. 이름이 없으면 스크린 리더 사용자가 무엇을 입력하는 칸인지 알 수 없습니다.
-- `helperText`·`errorMessage`는 `aria-describedby`로 입력에 연결되어, 입력에 포커스가 갈 때 함께 읽힙니다. `aria-describedby`를 직접 넘기면 그 값 뒤에 도움말의 `id`가 덧붙으므로, 필드 밖에 있는 설명도 함께 연결할 수 있습니다.
+- `helperText`·`errorMessage`는 `aria-describedby`로 입력에 연결되어, 입력에 포커스가 갈 때 함께 읽힙니다. `aria-describedby`를 직접 넘기면 그 값 뒤에 도움말이나 오류 메시지의 `id`가 덧붙으므로, 필드 밖에 있는 설명도 함께 연결할 수 있습니다.
 - 포커스가 다른 곳에 있을 때 나타난 오류 메시지는 스크린 리더가 바로 읽지 않습니다. 제출 시 검사에서 오류가 나면 오류가 난 입력으로 포커스를 직접 옮기고, 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
 - `invalid`는 화면에서는 색으로만 드러납니다. `aria-invalid`로 보조 기술에는 전달되지만, 색을 구분하기 어려운 사용자도 알 수 있도록 `errorMessage`를 함께 넘깁니다.
 - `leadingIcon`·`trailingIcon`은 스크린 리더가 읽지 않습니다. 아이콘이 전하는 뜻은 `label`이나 `helperText`에도 적습니다.
