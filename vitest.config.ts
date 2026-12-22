@@ -10,7 +10,7 @@ export default defineConfig({
     environment: "happy-dom",
     setupFiles: ["./src/setupTests.tsx"],
     coverage: {
-      exclude: ["styled-system/**"],
+      exclude: ["styled-system/**", "src/examples/**"],
       thresholds: {
         statements: 90,
         branches: 85,
