@@ -48,7 +48,7 @@ Select는 미리 정의된 여러 옵션 중 하나를 사용자가 선택하도
 
 버튼을 누르면 값이 빈 문자열로 바뀌고 `onChange`가 호출됩니다. 이때 `onChange`가 받는 객체는 브라우저가 만든 이벤트가 아니어서 `event.target.value`만 읽을 수 있습니다. `event.target.name`이나 `event.currentTarget`은 비어 있으므로, 여러 필드가 `onChange` 하나를 함께 쓰면서 `event.target.name`으로 필드를 구분한다면 Select에는 핸들러를 따로 둡니다.
 
-`clearButtonName`은 `placeholder`와 함께 씁니다. `placeholder`가 없으면 지운 뒤 칸이 빈 채로 남습니다.
+`clearButtonName`은 `placeholder`와 함께 씁니다. `placeholder`가 없으면 지운 뒤 비제어 방식에서는 칸이 빈 채로 남고, 제어 방식에서는 값이 빈 문자열인데도 첫 번째 옵션이 고른 것처럼 표시됩니다.
 
 ## 상태
 
@@ -71,7 +71,7 @@ Select는 미리 정의된 여러 옵션 중 하나를 사용자가 선택하도
 
 `helperText`와 `errorMessage`는 Select 아래 같은 자리에 표시되고 한 번에 하나만 보입니다. `invalid`가 `true`이고 `errorMessage`가 있을 때만 오류 메시지가 도움말을 대신합니다. `errorMessage`만 넘기고 `invalid`를 주지 않으면 오류 문구는 나타나지 않습니다.
 
-아래 예시는 포커스가 Select를 벗어날 때 처음으로 검사합니다. 오류가 난 뒤에는 값을 고르는 즉시 오류 메시지가 사라지고 도움말이 다시 표시됩니다. 오류가 남은 채로 제출하면 예시 코드가 포커스를 Select로 옮깁니다.
+아래 예시는 포커스가 Select를 벗어날 때 또는 제출할 때 처음으로 검사합니다. 오류가 난 뒤에는 값을 고르는 즉시 오류 메시지가 사라지고 도움말이 다시 표시됩니다. 오류가 남은 채로 제출하면 예시 코드가 포커스를 Select로 옮깁니다.
 
 <Example name="select-validation" />
 
@@ -140,7 +140,7 @@ Select는 목록을 열어야 선택지가 보입니다. 선택지가 5개 이�
 | `errorMessage`    | `string`                                          | 없음    | `invalid`일 때 `helperText` 대신 표시되는 메시지 |
 | `ref`             | `Ref<HTMLSelectElement>`                          | 없음    | `<select>` 요소 참조                             |
 
-`id`·`onBlur`·`aria-*` 같은 나머지 HTML 속성은 `<select>` 요소로 그대로 전달됩니다. `className`은 `<select>` 요소가 아니라 그것을 감싼 바깥 상자에 붙습니다. `multiple`은 받지 않습니다.
+`id`·`onBlur`·`aria-*` 같은 나머지 HTML 속성은 `<select>` 요소로 그대로 전달됩니다. 다만 `aria-invalid`와 `aria-required`는 직접 넘겨도 `invalid`·`required` 값으로 덮어써집니다. `className`은 `<select>` 요소가 아니라 그것과 화살표를 감싼 상자에 붙습니다. 레이블과 도움말은 이 상자에 들어 있지 않습니다. `multiple`은 받지 않습니다.
 
 ## 사용 가이드
 
