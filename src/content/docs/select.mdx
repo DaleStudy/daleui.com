@@ -3,16 +3,180 @@ Select는 미리 정의된 여러 옵션 중 하나를 사용자가 선택하도
 
 ## 기본 사용법
 
-```tsx
-import { Select } from "daleui";
+<Example name="select-basic" />
 
-export function Example() {
-  return (
-    <Select name="country" label="국가" placeholder="국가를 선택하세요">
-      <option value="kr">대한민국</option>
-      <option value="jp">일본</option>
-      <option value="us">미국</option>
-    </Select>
-  );
-}
-```
+## 옵션과 플레이스홀더
+
+선택지는 HTML `<select>`와 같이 `children`에 `<option>`을 넘겨 만듭니다. `value`는 폼으로 전송되는 값이고, 태그 안의 글자는 화면에 보이는 문구입니다. `<optgroup>`으로 선택지를 묶거나 `<option>`에 `disabled`를 줘서 고를 수 없게 할 수도 있습니다.
+
+<Example name="select-options" />
+
+`placeholder`는 아직 아무것도 고르지 않았을 때 보이는 안내 문구입니다. 빈 값(`""`)을 가진 선택 불가 옵션으로 렌더링되므로, 한번 다른 옵션을 고르면 목록에서 다시 고를 수 없습니다. `<option value="">선택해주세요</option>`를 따로 넣지 않습니다.
+
+`placeholder`와 `defaultValue`를 모두 주지 않으면 브라우저가 첫 번째 옵션을 고른 상태로 표시합니다. 사용자가 고르지 않았는데도 첫 옵션의 값이 전송되므로, 기본으로 골라 둘 값이 없다면 `placeholder`를 넘깁니다.
+
+고른 옵션의 문구가 칸보다 길면 말줄임표로 잘리고, 마우스를 올리면 전체 문구가 칸 위에 표시됩니다. 키보드나 터치로는 이 문구를 볼 수 없으므로 옵션 문구는 잘리지 않을 길이로 씁니다.
+
+## 제어와 비제어
+
+비제어 방식에서는 `<select>` 요소가, 제어 방식에서는 부모 컴포넌트가 선택 값을 관리합니다.
+
+| 방식   | 넘기는 prop          | 쓰는 경우                                      |
+| ------ | -------------------- | ---------------------------------------------- |
+| 비제어 | `defaultValue`       | 제출할 때 폼에서 값을 읽기만 하면 될 때        |
+| 제어   | `value` + `onChange` | 고른 값에 따라 화면의 다른 부분을 바꿔야 할 때 |
+
+`onChange`는 `<select>`의 `onChange`처럼 이벤트 객체를 인자로 받고, 고른 값은 `event.target.value`로 읽습니다. 이벤트 객체 대신 바뀐 값을 인자로 받는 [Checkbox](/docs/checkbox)·[RadioGroup](/docs/radiogroup)의 `onChange`와 다릅니다.
+
+<Example name="select-controlled" />
+
+`value`는 `onChange`와 함께 넘깁니다. `value`만 넘기면 다른 옵션을 골라도 값이 바뀌지 않습니다. 제어 방식에서 아무것도 고르지 않은 상태는 빈 문자열(`""`)로 나타냅니다.
+
+폼으로 제출하면 고른 값이 `name`에 지정한 이름으로 전송됩니다. `name`을 주지 않은 Select의 값은 전송되지 않습니다.
+
+## 선택 지우기
+
+`placeholder`는 목록에서 고를 수 없으므로, 한번 값을 고르면 고르지 않은 상태로 돌아갈 방법이 없습니다. 선택을 다시 비울 수 있어야 하는 필드에는 `clearButtonName`을 넘깁니다. 화살표 왼쪽에 지우기 버튼이 생기고, 넘긴 문자열이 그 버튼의 이름이 됩니다.
+
+<Example name="select-clear" />
+
+지우기 버튼은 다음 조건을 모두 만족할 때만 보입니다.
+
+- `clearButtonName`을 넘겼습니다.
+- 값이 선택되어 있습니다.
+- `disabled`나 `readOnly`가 아닙니다.
+
+버튼을 누르면 값이 빈 문자열로 바뀌고 `onChange`가 호출됩니다. 이때 `onChange`가 받는 객체는 브라우저가 만든 이벤트가 아니어서 `event.target.value`만 읽을 수 있습니다. `event.target.name`이나 `event.currentTarget`은 비어 있으므로, 여러 필드가 `onChange` 하나를 함께 쓰면서 `event.target.name`으로 필드를 구분한다면 Select에는 핸들러를 따로 둡니다.
+
+`clearButtonName`은 `placeholder`와 함께 씁니다. `placeholder`가 없으면 지운 뒤 비제어 방식에서는 칸이 빈 채로 남고, 제어 방식에서는 값이 빈 문자열인데도 첫 번째 옵션을 고른 것처럼 표시됩니다.
+
+## 상태
+
+<Example name="select-states" />
+
+`disabled`와 `readOnly`는 둘 다 사용자가 값을 바꿀 수 없게 하지만, 포커스를 받는지와 폼으로 전송되는지가 다릅니다.
+
+| 상태       | 포커스        | 폼 제출           | 쓰는 경우                            |
+| ---------- | ------------- | ----------------- | ------------------------------------ |
+| `disabled` | 받지 않습니다 | 전송되지 않습니다 | 지금은 고를 수 없는 필드             |
+| `readOnly` | 받습니다      | 전송됩니다        | 값은 확정됐지만 읽을 수 있어야 할 때 |
+
+`readOnly`인 Select는 눌러도 목록이 열리지 않고, 키보드로도 값이 바뀌지 않습니다. 기본 상태와 같은 모양으로 그려지므로, 바꿀 수 없다는 점은 위 예시처럼 `helperText`로 알립니다.
+
+둘을 함께 주면 `disabled`가 우선하고, 개발 모드에서는 콘솔에 경고가 남습니다.
+
+`invalid`는 테두리를 위험 색조로 바꾸고 `<select>`에 `aria-invalid`를 붙입니다.
+
+## 도움말과 오류 메시지
+
+`helperText`와 `errorMessage`는 Select 아래 같은 자리에 표시되고 한 번에 하나만 보입니다. `invalid`가 `true`이고 `errorMessage`가 있을 때만 오류 메시지가 도움말을 대신합니다. `errorMessage`만 넘기고 `invalid`를 주지 않으면 오류 문구는 나타나지 않습니다.
+
+아래 예시는 포커스가 Select를 벗어날 때 또는 제출할 때 처음으로 검사합니다. 오류가 난 뒤에는 값을 고르는 즉시 오류 메시지가 사라지고 도움말이 다시 표시됩니다. 오류가 남은 채로 제출하면 예시 코드가 포커스를 Select로 옮깁니다.
+
+<Example name="select-validation" />
+
+`required`는 레이블에 별표를 붙이고 `<select>`에 `aria-required`와 네이티브 `required` 속성을 함께 붙입니다. 그래서 `placeholder`가 보이는 상태로 제출하면 브라우저가 제출을 막고 자체 말풍선을 띄웁니다. 네이티브 `required`를 붙이지 않는 [TextInput](/docs/textinput)·[PasswordInput](/docs/passwordinput)과 다른 점입니다.
+
+오류 문구를 `errorMessage`로 직접 띄우려면 예시처럼 `<form>`에 `noValidate`를 줘서 브라우저 검사를 끄고, 값이 비어 있는지 직접 검사합니다. 오류를 언제 띄울지는 [폼 패턴](/docs/form-patterns#노출-시점)을 따릅니다.
+
+## 키보드 조작
+
+Select는 네이티브 `<select>`로 렌더링되므로 키보드 조작은 브라우저와 운영체제의 기본 동작을 따릅니다. 대부분의 환경에서 다음과 같이 동작합니다.
+
+| 키                        | 동작                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| <kbd>Tab</kbd>            | Select로 포커스를 옮깁니다. 지우기 버튼이 있으면 그다음에 버튼이 포커스를 받습니다 |
+| <kbd>Space</kbd>          | 옵션 목록을 엽니다                                                                 |
+| <kbd>↑</kbd> <kbd>↓</kbd> | 이전·다음 옵션으로 옮깁니다                                                        |
+| 글자 키                   | 그 글자로 시작하는 옵션으로 옮깁니다                                               |
+| <kbd>Enter</kbd>          | 열린 목록에서 포커스된 옵션을 고르고 목록을 닫습니다                               |
+| <kbd>Esc</kbd>            | 값을 바꾸지 않고 목록을 닫습니다                                                   |
+
+- 목록이 닫혀 있을 때 방향키를 누르면, 환경에 따라 목록이 열리기도 하고 목록을 열지 않은 채 값이 바로 바뀌기도 합니다. 값이 바로 바뀌는 환경에서는 원하는 옵션까지 가는 동안 지나는 옵션마다 `onChange`가 호출될 수 있으므로, `onChange`에서 곧바로 페이지를 이동하거나 서버에 저장하지 않습니다. 그런 동작은 제출 버튼에 둡니다.
+- `disabled`인 옵션은 건너뜁니다.
+- 지우기 버튼은 <kbd>Enter</kbd>나 <kbd>Space</kbd>로 누릅니다.
+
+## 레이블 없이 쓰기
+
+`label`은 Select 위에 표시되고 `<select>`와 연결됩니다. 타입상 생략할 수 있지만, 생략한 Select에는 다른 방법으로 이름을 붙여야 합니다.
+
+| 상황                                            | 이름을 붙이는 방법                               |
+| ----------------------------------------------- | ------------------------------------------------ |
+| 정렬 기준처럼 레이블을 화면에 보이지 않게 할 때 | `aria-label`                                     |
+| 레이블을 Select 위가 아닌 곳에 둘 때            | [Label](/docs/label)의 `htmlFor`와 Select의 `id` |
+
+`placeholder`는 레이블을 대신하지 못합니다. 값을 고르면 사라지므로, 사용자가 무엇을 고르는 칸인지 다시 확인할 수 없습니다.
+
+## RadioGroup을 써야 할 때
+
+Select는 목록을 열어야 선택지가 보입니다. 선택지가 5개 이하라면 모두 펼쳐 놓는 [RadioGroup](/docs/radiogroup)을 씁니다. 사용자가 목록을 열지 않고도 선택지를 한눈에 볼 수 있습니다.
+
+|                  | Select      | RadioGroup           |
+| ---------------- | ----------- | -------------------- |
+| 알맞은 선택지 수 | 6개 이상    | 2~5개                |
+| 선택지 노출      | 열어야 보임 | 항상 모두 보임       |
+| 차지하는 공간    | 한 줄       | 선택지 수만큼 늘어남 |
+
+개수와 함께 **선택지를 서로 비교해야 하는지**도 봅니다. 요금제나 배송 방법처럼 옵션을 나란히 놓고 견줘야 한다면 개수가 조금 많아도 RadioGroup을 쓰고, 국가나 연도처럼 사용자가 이미 답을 알고 찾기만 하면 되는 목록에는 Select를 씁니다. 다른 선택 컴포넌트까지 포함한 기준은 [폼 패턴](/docs/form-patterns#선택지-고르기)에 있습니다.
+
+## Props
+
+| Prop              | 타입                                              | 기본값  | 설명                                             |
+| ----------------- | ------------------------------------------------- | ------- | ------------------------------------------------ |
+| `children`        | `ReactNode`                                       | 없음    | 선택지가 되는 `<option>`·`<optgroup>` 요소       |
+| `label`           | `string`                                          | 없음    | Select 위에 표시되는 레이블                      |
+| `placeholder`     | `string`                                          | 없음    | 아무것도 고르지 않았을 때 보이는 안내 문구       |
+| `value`           | `string`                                          | 없음    | 제어 모드의 선택 값                              |
+| `defaultValue`    | `string`                                          | 없음    | 비제어 모드의 초기 선택 값                       |
+| `onChange`        | `(event: ChangeEvent<HTMLSelectElement>) => void` | 없음    | 선택 값이 바뀔 때 호출                           |
+| `name`            | `string`                                          | 없음    | 폼으로 전송할 때 쓰는 이름                       |
+| `clearButtonName` | `string`                                          | 없음    | 지우기 버튼의 이름. 넘겨야 버튼이 나타납니다     |
+| `aria-label`      | `string`                                          | 없음    | `label` 없이 쓸 때 붙이는 이름                   |
+| `required`        | `boolean`                                         | `false` | 필수 여부. 레이블에 별표를 붙입니다              |
+| `invalid`         | `boolean`                                         | `false` | 오류 상태 여부                                   |
+| `disabled`        | `boolean`                                         | `false` | 비활성화 여부                                    |
+| `readOnly`        | `boolean`                                         | `false` | 읽기 전용 여부                                   |
+| `helperText`      | `string`                                          | 없음    | Select 아래 도움말                               |
+| `errorMessage`    | `string`                                          | 없음    | `invalid`일 때 `helperText` 대신 표시되는 메시지 |
+| `ref`             | `Ref<HTMLSelectElement>`                          | 없음    | `<select>` 요소 참조                             |
+
+`id`·`onBlur`·`aria-*` 같은 나머지 HTML 속성은 `<select>` 요소로 그대로 전달됩니다. 다만 `aria-invalid`와 `aria-required`는 직접 넘겨도 `invalid`·`required` 값으로 덮어써집니다. `className`은 `<select>` 요소가 아니라 그것과 화살표를 감싼 상자에 붙습니다. 레이블과 도움말은 이 상자에 들어 있지 않습니다. `multiple`은 받지 않습니다.
+
+## 사용 가이드
+
+Select는 **많은 선택지 중 하나를 좁은 자리에서 고르게 할 때** 씁니다.
+
+| 하려는 일                         | 쓰는 컴포넌트                        |
+| --------------------------------- | ------------------------------------ |
+| 6개 이상의 선택지에서 하나 고르기 | Select                               |
+| 5개 이하의 선택지에서 하나 고르기 | [RadioGroup](/docs/radiogroup)       |
+| 여럿 고르기                       | [CheckboxGroup](/docs/checkboxgroup) |
+| 정해진 선택지 없이 직접 입력받기  | [TextInput](/docs/textinput)         |
+
+자주 보이는 오용은 다음과 같습니다.
+
+- **플레이스홀더를 레이블 대신 쓰기** — 값을 고르면 플레이스홀더가 사라져 무엇을 고르는 칸인지 알 수 없습니다. 필드 이름은 `label`로 씁니다.
+- **빈 값 옵션을 직접 넣기** — `<option value="">선택해주세요</option>`를 넣으면 안내 문구가 목록에 선택지로 나타납니다. 고르기 전 상태는 `placeholder`에, 다시 비우는 동작은 `clearButtonName`에 맡깁니다.
+- **선택지 두세 개를 Select에 숨기기** — 목록을 열어야 선택지가 보이고, 고르는 데 클릭이 한 번 더 듭니다. 선택지가 적으면 [RadioGroup](/docs/radiogroup)으로 펼쳐 놓습니다.
+- **`onChange`에서 바로 이동하거나 저장하기** — 키보드로 옵션을 지나가는 동안 원하지 않은 값으로 동작이 실행될 수 있습니다. 이동이나 저장은 제출 버튼에 둡니다.
+
+## 접근성
+
+키보드·포커스·명암비처럼 공통으로 지켜야 할 것은 [접근성 가이드](/docs/a11y-guide)에 있습니다. Select에서만 신경 쓸 점은 다음과 같습니다.
+
+- 네이티브 `<select>`로 렌더링되므로 모바일 기기에서는 운영체제가 제공하는 선택 화면이 그대로 쓰입니다. `label`은 `<label>`로 연결되어 Select의 이름이 됩니다.
+- `label`을 생략했다면 `aria-label`이나 [Label](/docs/label)로 이름을 붙입니다. 이름이 없으면 스크린 리더 사용자가 무엇을 고르는 칸인지 알 수 없습니다.
+- 지우기 버튼에는 글자가 없으므로 `clearButtonName`이 버튼의 유일한 이름입니다. "지우기"보다 "카테고리 선택 지우기"처럼 무엇을 지우는지 드러나게 씁니다.
+- `helperText`·`errorMessage`는 `aria-describedby`로 `<select>`에 연결되어, Select에 포커스가 갈 때 함께 읽힙니다. `aria-describedby`를 직접 넘기면 그 값 뒤에 도움말이나 오류 메시지의 `id`가 덧붙습니다.
+- 포커스가 다른 곳에 있을 때 나타난 오류 메시지는 스크린 리더가 바로 읽지 않습니다. 제출 시 검사에서 오류가 나면 오류가 난 Select로 포커스를 직접 옮기고, 놓치면 안 되는 오류는 [라이브 리전](/docs/a11y-guide#변화-알리기)으로도 알립니다.
+- `invalid`는 화면에서는 테두리 색으로만 드러납니다. 색을 구분하기 어려운 사용자도 알 수 있도록 `errorMessage`를 함께 넘깁니다.
+- `readOnly`는 `aria-readonly`로 전달됩니다. `disabled`인 Select는 포커스를 받지 않아 키보드 사용자가 놓치기 쉬우므로, 사용자가 값을 읽을 수 있어야 한다면 `readOnly`를 씁니다.
+
+## 관련 문서
+
+- [RadioGroup](/docs/radiogroup) — 선택지가 적어 모두 펼쳐 놓을 때
+- [CheckboxGroup](/docs/checkboxgroup) — 여럿을 고를 수 있게 할 때
+- [TextInput](/docs/textinput) — 정해진 선택지 없이 직접 입력받을 때
+- [Label](/docs/label) — 레이블을 Select 위가 아닌 곳에 둘 때
+- [폼 패턴](/docs/form-patterns) — 레이블·도움말·오류 메시지를 쓰는 공통 규칙
+- [접근성](/docs/a11y-guide) — 컴포넌트가 자동으로 붙이는 속성과 직접 채워야 하는 것
