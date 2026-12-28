@@ -48,7 +48,7 @@ Select는 미리 정의된 여러 옵션 중 하나를 사용자가 선택하도
 
 버튼을 누르면 값이 빈 문자열로 바뀌고 `onChange`가 호출됩니다. 이때 `onChange`가 받는 객체는 브라우저가 만든 이벤트가 아니어서 `event.target.value`만 읽을 수 있습니다. `event.target.name`이나 `event.currentTarget`은 비어 있으므로, 여러 필드가 `onChange` 하나를 함께 쓰면서 `event.target.name`으로 필드를 구분한다면 Select에는 핸들러를 따로 둡니다.
 
-`clearButtonName`은 `placeholder`와 함께 씁니다. `placeholder`가 없으면 지운 뒤 비제어 방식에서는 칸이 빈 채로 남고, 제어 방식에서는 값이 빈 문자열인데도 첫 번째 옵션이 고른 것처럼 표시됩니다.
+`clearButtonName`은 `placeholder`와 함께 씁니다. `placeholder`가 없으면 지운 뒤 비제어 방식에서는 칸이 빈 채로 남고, 제어 방식에서는 값이 빈 문자열인데도 첫 번째 옵션을 고른 것처럼 표시됩니다.
 
 ## 상태
 
