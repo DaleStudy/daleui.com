@@ -63,7 +63,7 @@
     "globals": "^17.14.0",
     "happy-dom": "^20.14.6",
     "lefthook": "^2.2.4",
-    "open-graph-scraper": "^6.12.0",
+    "open-graph-scraper": "^6.13.0",
     "p-limit": "^7.3.3",
     "playwright": "^1.65.2",
     "prettier": "^3.9.10",
