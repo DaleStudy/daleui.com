@@ -19,3 +19,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
       - run: bun run build
+      # 미리보기는 도메인 설정을 반영하지 않으므로 운영 설정은 여기서 병합 전에 검증한다
+      - run: bunx cf deploy dist/client --dry-run
